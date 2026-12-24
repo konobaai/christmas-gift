@@ -14,6 +14,14 @@ import './styles.css'
 const word = wordIn(location.hash)
 const privateText = word && await openCard(word)
 
+// The heading font comes in pieces. Wait for them so letters don't change after the card appears.
+const first = privateText || readCard(location.hash)
+const headings = ['shakePopupTitle', 'titleLine1', 'titleLine2', 'greetingTitle', 'recipient', 'signature'].map(field => first[field]).join('')
+await Promise.race([
+  document.fonts.load("1em 'Song Myung'", headings).catch(() => {}),
+  new Promise(resolve => setTimeout(resolve, 5000)),
+])
+
 function Countdown({ onChristmas }) {
   const [left, setLeft] = useState(() => countdown(Date.now()))
   useEffect(() => {
