@@ -7,7 +7,7 @@ import { SnowGlobeScene } from './SnowGlobeScene.jsx'
 import { snowfall } from './snowfall.js'
 import { useCanvas } from './useCanvas.js'
 import { useDeviceMotion } from './useDeviceMotion.js'
-import '@fontsource/hahmlet/500.css'
+import '@fontsource/song-myung/400.css'
 import './styles.css'
 
 function Countdown() {
