@@ -1,6 +1,6 @@
 # A Christmas Gift
 
-An iPhone-first Christmas card you can share as a web link. The greeting opens in the center and glides into place as a twinkling ASCII tree fades in. Santa then flies over the tree and leaves a present. Opening it reveals a personal greeting and a snow globe. One continuous snowfall fills the sky behind both scenes.
+An iPhone-first Christmas card you can share as a web link. The greeting opens in the center and glides into place as a twinkling ASCII tree fades in. Santa then flies over the tree and leaves a present. Opening it reveals a personal greeting and a snow globe. One continuous snowfall fills the sky behind both scenes. A timer counts down to Christmas in Japan time (JST), then says "Merry Christmas!" until the new year.
 
 Tap **Open me** to open the gift. Use **Tap to shake** to stir snow inside the globe. On a supported phone, **Enable shake** lets you stir it by gently shaking the phone. The browser requests motion access only when you press that button. Motion access needs HTTPS on a phone. [Device motion permissions](https://developer.mozilla.org/en-US/docs/Web/API/DeviceMotionEvent/requestPermission_static)
 
@@ -18,7 +18,7 @@ To send a personal greeting without publishing it, create `greeting.local.json` 
 }
 ```
 
-Korean works in all three fields. Korean names and signatures use Nanum Myeongjo, which is served with the card.
+Korean works in all three fields. Korean names and signatures use Hahmlet, a Korean serif served with the card.
 
 Run `npm run link` and send the link it prints. Edit the file and run it again to make a link for someone else. The greeting is stored in the link itself, after the `#`, so it is not in the repository or the published site. It is encoded but not encrypted: anyone who has the link can read it.
 

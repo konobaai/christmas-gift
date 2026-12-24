@@ -6,7 +6,7 @@ import { countdown } from './countdown.js'
 import { SnowGlobeScene } from './SnowGlobeScene.jsx'
 import { snowfall } from './snowfall.js'
 import { useCanvas } from './useCanvas.js'
-import '@fontsource/nanum-myeongjo/400.css'
+import '@fontsource/hahmlet/500.css'
 import './styles.css'
 
 function Countdown() {
