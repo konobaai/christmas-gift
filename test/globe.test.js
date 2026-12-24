@@ -36,7 +36,7 @@ test('repeated shakes keep a fixed pool inside the glass and snow settles', () =
   assert.equal(readFlakes(snow).length, 240)
 })
 
-test('only the Jeju globe has thicker, sparkling snow, and tangerines stay plain', t => {
+test('sparkle and Jeju globes have thicker, sparkling snow, and tangerines stay plain', t => {
   const look = (snow, now) => {
     let dots = 0
     let sparks = 0
@@ -46,7 +46,8 @@ test('only the Jeju globe has thicker, sparkling snow, and tangerines stay plain
     return [dots, sparks > 0]
   }
   assert.deepEqual(look(createGlobeSnow(), 5000), [240, false])
-  const jeju = createGlobeSnow(true)
+  assert.deepEqual(look(createGlobeSnow('sparkle'), 5000), [380, true])
+  const jeju = createGlobeSnow('jeju')
   assert.deepEqual(look(jeju, 5000), [380, true])
   assert.deepEqual(look(jeju, undefined), [380, false])
 
@@ -90,8 +91,8 @@ test('leaning waits for a shake, then slides resting snow to the low side inside
 })
 
 test('tangerines fall only in the Jeju globe, and never in the first two shakes', t => {
-  const kinds = (jeju, luck) => {
-    const snow = createGlobeSnow(jeju)
+  const kinds = (surprise, luck) => {
+    const snow = createGlobeSnow(surprise)
     const seen = []
     for (let shake = 0; shake < 4; shake += 1) {
       const random = t.mock.method(Math, 'random', () => luck)
@@ -107,9 +108,10 @@ test('tangerines fall only in the Jeju globe, and never in the first two shakes'
     }
     return seen.join(' ')
   }
-  assert.equal(kinds(true, 0.1), 'snow snow tangerines tangerines')
-  assert.equal(kinds(true, 0.9), 'snow snow snow snow')
-  assert.equal(kinds(false, 0.1), 'snow snow snow snow')
+  assert.equal(kinds('jeju', 0.1), 'snow snow tangerines tangerines')
+  assert.equal(kinds('jeju', 0.9), 'snow snow snow snow')
+  assert.equal(kinds('sparkle', 0.1), 'snow snow snow snow')
+  assert.equal(kinds('none', 0.1), 'snow snow snow snow')
 })
 
 test('the popup can be skipped only when the phone says every motion sensor is allowed', async () => {

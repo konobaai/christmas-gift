@@ -7,7 +7,7 @@ import { useCanvas } from './useCanvas.js'
 
 export function SnowGlobeScene({ text, hash, headingRef, motionRef }) {
   const jeju = text.globeSurprise === 'jeju'
-  const [snow] = useState(() => createGlobeSnow(jeju))
+  const [snow] = useState(() => createGlobeSnow(text.globeSurprise))
   const setup = useCallback((ctx, width, height) => globeScene(ctx, width, height, snow, jeju), [snow, jeju])
   const [canvas, redraw] = useCanvas(setup)
   const stir = useCallback(strength => {

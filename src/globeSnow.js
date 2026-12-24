@@ -13,8 +13,10 @@ function slopeAt(x) {
   return Math.max(-1.5, Math.min(1.5, (floorAt(x + 1) - floorAt(x - 1)) / 2))
 }
 
-export function createGlobeSnow(jeju = false) {
-  const flakes = Array.from({ length: jeju ? 380 : 240 }, (_, index) => {
+export function createGlobeSnow(surprise = 'none') {
+  const jeju = surprise === 'jeju'
+  const sparkly = jeju || surprise === 'sparkle'
+  const flakes = Array.from({ length: sparkly ? 380 : 240 }, (_, index) => {
     const x = glass.x + (Math.random() - 0.5) * 171
     return {
       x,
@@ -145,7 +147,7 @@ export function createGlobeSnow(jeju = false) {
     }
   }
 
-  const sparkles = () => jeju && !tangerines
+  const sparkles = () => sparkly && !tangerines
 
   // Without a time, as with Reduce Motion, the snow doesn't sparkle.
   function draw(ctx, front, now) {
