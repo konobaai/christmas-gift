@@ -2,11 +2,21 @@ import React, { useCallback, useEffect, useRef, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import { isGlobe, sceneHash } from './cardLink.js'
 import { ChristmasScene } from './ChristmasScene.jsx'
+import { countdown } from './countdown.js'
 import { SnowGlobeScene } from './SnowGlobeScene.jsx'
 import { snowfall } from './snowfall.js'
 import { useCanvas } from './useCanvas.js'
 import '@fontsource/nanum-myeongjo/400.css'
 import './styles.css'
+
+function Countdown() {
+  const [text, setText] = useState(() => countdown(Date.now()))
+  useEffect(() => {
+    const timer = setInterval(() => setText(countdown(Date.now())), 1000)
+    return () => clearInterval(timer)
+  }, [])
+  return <span className="countdown" role="timer"><span aria-hidden="true">🎄</span> {text}</span>
+}
 
 function App() {
   const [snow] = useCanvas(snowfall)
@@ -67,7 +77,10 @@ function App() {
       <div className={intro ? 'page opening-intro' : 'page'}>
         <header className="masthead">
           <span className="brand"><span aria-hidden="true">✦</span> A Christmas Gift</span>
-          <time dateTime="12-25">December 25</time>
+          <div className="date">
+            <time dateTime="12-25">December 25</time>
+            <Countdown />
+          </div>
         </header>
         <div className="scene-stack" ref={stage}>
           {(!opened || reveal) && (

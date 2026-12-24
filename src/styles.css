@@ -47,6 +47,15 @@ body { margin: 0; }
 
 .brand span { color: var(--gold); font-size: 1rem; }
 
+.date { display: grid; justify-items: end; gap: 0.6rem; }
+.countdown { color: var(--gold); letter-spacing: 0.04em; text-transform: none; white-space: nowrap; }
+.countdown span { display: inline-block; transform-origin: 50% 90%; animation: tree-sway 2.4s ease-in-out infinite alternate; }
+
+@keyframes tree-sway {
+  from { transform: rotate(-9deg); }
+  to { transform: rotate(9deg); }
+}
+
 .delivery {
   position: relative;
   display: grid;
@@ -312,7 +321,8 @@ button:focus-visible {
 @media (prefers-reduced-motion: reduce) {
   .globe-reveal { animation: globe-fade 120ms ease-out both; }
   .scene-layer[inert] { animation: leaving 120ms ease-out both; }
-  .scene-layer[inert] .gift-box { animation: none; }
+  .scene-layer[inert] .gift-box,
+  .countdown span { animation: none; }
 }
 
 .shake-controls {
