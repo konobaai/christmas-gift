@@ -25,7 +25,10 @@ To send a private version without publishing it, create `greeting.local.json` in
 
 Korean works in every field. Korean headings and signatures use Song Myung, a Korean serif served with the card.
 
-Run `npm run link` and send the link it prints. Edit the file and run it again to make a link for someone else. Your text is stored in the link itself, after the `#`, so it is not in the repository or the published site. It is encoded but not encrypted: anyone who has the link can read it.
+Edit the file and make a new link whenever the text changes. There are two kinds, and anyone who has a link can read its card.
+
+- `npm run short-link snowy-day` prints a link that ends in `#snowy-day`. It encrypts your text into a file in `public/cards`, commits and pushes it to `main`, and waits until it is live. The encrypted file is public and anyone who guesses the word can read the card, so pick a word that is hard to guess and keep it out of the repository. Use the same word again to update the card behind the same link.
+- `npm run link` prints a link that holds the text itself, encoded but not encrypted. Nothing is published, but the link is long and can be cut off when copied. A cut link shows the public card.
 
 ## Run locally
 

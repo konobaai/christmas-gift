@@ -8,7 +8,8 @@
     "build": "vite build",
     "preview": "vite preview",
     "test": "node --test",
-    "link": "node scripts/link.js"
+    "link": "node scripts/link.js",
+    "short-link": "node scripts/link.js --short"
   },
   "dependencies": {
     "@fontsource/song-myung": "^5.3.2",

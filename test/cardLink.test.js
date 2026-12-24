@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { encodeCard, isGlobe, readCard, sceneHash } from '../src/cardLink.js'
+import { encodeCard, isGlobe, lockCard, openCard, readCard, sceneHash, wordIn } from '../src/cardLink.js'
 import { text } from '../src/christmas.config.js'
 
 const card = { recipient: 'Zoë 🎄', message: 'Snow & stars?\n聖誕快樂 ~~~', signature: 'Your friend' }
@@ -25,6 +25,26 @@ test('every text can be changed, and only changes go in the link', () => {
 test('links sent before all text was editable still work', () => {
   const old = btoa(JSON.stringify(['Sam', 'Hello', 'Alex']))
   assert.deepEqual(readCard(`#card=${old}`), { ...text, recipient: 'Sam', message: 'Hello', signature: 'Alex' })
+})
+
+test('a short link opens its encrypted card and nothing else does', async t => {
+  t.mock.method(console, 'error', () => {})
+  const { path, data } = await lockCard(card, 'snowy-day')
+  const files = { [path]: data }
+  t.mock.method(globalThis, 'fetch', async asked => new Response(files[asked], { status: files[asked] ? 200 : 404 }))
+
+  assert(!path.includes('snowy') && !Buffer.from(data).includes(card.signature))
+  assert.deepEqual(await openCard('snowy-day'), { ...text, ...card })
+  assert.equal(await openCard('rainy-day'), null)
+  files[(await lockCard(card, 'rainy-day')).path] = data
+  assert.equal(await openCard('rainy-day'), null)
+
+  const globe = sceneHash('globe', '#Snowy-Day')
+  assert(isGlobe(globe))
+  assert.equal(wordIn(globe), 'snowy-day')
+  assert.equal(wordIn(sceneHash('christmas', globe)), 'snowy-day')
+  for (const hash of ['', '#globe', '#christmas', `#card=${encodeCard(card)}`]) assert.equal(wordIn(hash), null)
+  for (const word of ['', 'abc', 'globe', 'has space']) await assert.rejects(lockCard(card, word), TypeError)
 })
 
 test('missing or damaged cards show the public text', () => {

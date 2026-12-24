@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react'
 import { createRoot } from 'react-dom/client'
-import { isGlobe, readCard, sceneHash } from './cardLink.js'
+import { isGlobe, openCard, readCard, sceneHash, wordIn } from './cardLink.js'
 import { ChristmasScene } from './ChristmasScene.jsx'
 import { countdown } from './countdown.js'
 import { GoldEnd } from './GoldEnd.jsx'
@@ -10,6 +10,9 @@ import { useCanvas } from './useCanvas.js'
 import { useDeviceMotion } from './useDeviceMotion.js'
 import '@fontsource/song-myung/400.css'
 import './styles.css'
+
+const word = wordIn(location.hash)
+const privateText = word && await openCard(word)
 
 function Countdown({ onChristmas }) {
   const [left, setLeft] = useState(() => countdown(Date.now()))
@@ -47,7 +50,7 @@ function App() {
   const [welcomes] = useState(motion.needsPermission)
   const [asking, setAsking] = useState(welcomes)
   const [hash, setHash] = useState(location.hash)
-  const text = readCard(hash)
+  const text = privateText || readCard(hash)
   const opened = isGlobe(hash)
   const [intro, setIntro] = useState(() => !opened && !matchMedia('(prefers-reduced-motion: reduce)').matches)
   const [delivered, setDelivered] = useState(opened)
@@ -61,6 +64,7 @@ function App() {
 
   useEffect(() => {
     function navigate() {
+      if (wordIn(location.hash) !== word) return location.reload()
       setHash(location.hash)
       if (isGlobe(location.hash)) {
         land()
