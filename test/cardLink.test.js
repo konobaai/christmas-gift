@@ -17,9 +17,13 @@ test('a personal card survives the link and moving between scenes', () => {
 })
 
 test('every text can be changed, and only changes go in the link', () => {
-  const korean = Object.fromEntries(Object.keys(text).map(field => [field, `${field} 메리 크리스마스`]))
+  const korean = {
+    ...Object.fromEntries(Object.keys(text).map(field => [field, `${field} 메리 크리스마스`])),
+    timerHoursAheadOfUtc: '7',
+  }
   assert.deepEqual(readCard(`#card=${encodeCard(korean)}`), korean)
   assert.equal(encodeCard({ ...text, ...card }), encodeCard(card))
+  assert.throws(() => encodeCard({ timerHoursAheadOfUtc: 'Vietnam' }), TypeError)
 })
 
 test('links sent before all text was editable still work', () => {

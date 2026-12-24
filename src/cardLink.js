@@ -15,6 +15,7 @@ function pack(card) {
     if (!Object.hasOwn(text, field)) throw new TypeError(`"${field}" is not a field the card knows. Check its spelling.`)
     if (!isText(value)) throw new TypeError(`"${field}" needs some text between its quotes.`)
   }
+  if (!Number.isFinite(Number(card.timerHoursAheadOfUtc ?? 0))) throw new TypeError('"timerHoursAheadOfUtc" needs a number, such as "9".')
   const changed = Object.entries(card).filter(([field, value]) => value !== text[field])
   return new TextEncoder().encode(JSON.stringify(Object.fromEntries(changed)))
 }

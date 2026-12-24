@@ -22,12 +22,12 @@ await Promise.race([
   new Promise(resolve => setTimeout(resolve, 5000)),
 ])
 
-function Countdown({ onChristmas }) {
-  const [left, setLeft] = useState(() => countdown(Date.now()))
+function Countdown({ onChristmas, hoursAheadOfUtc }) {
+  const [left, setLeft] = useState(() => countdown(Date.now(), hoursAheadOfUtc))
   useEffect(() => {
-    const timer = setInterval(() => setLeft(countdown(Date.now())), 250)
+    const timer = setInterval(() => setLeft(countdown(Date.now(), hoursAheadOfUtc)), 250)
     return () => clearInterval(timer)
-  }, [])
+  }, [hoursAheadOfUtc])
   return <span className="countdown" role="timer"><span aria-hidden="true">🎄</span> {left ?? onChristmas}</span>
 }
 
@@ -126,7 +126,7 @@ function App() {
           <span className="brand"><span aria-hidden="true">✦</span> {text.headerName}</span>
           <div className="date">
             <time dateTime="12-25">{text.headerDate}</time>
-            <Countdown onChristmas={text.timerOnChristmas} />
+            <Countdown onChristmas={text.timerOnChristmas} hoursAheadOfUtc={Number(text.timerHoursAheadOfUtc)} />
           </div>
         </header>
         <div className="scene-stack" ref={stage}>

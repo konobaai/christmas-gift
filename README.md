@@ -11,7 +11,7 @@ A Christmas card you send as a link. Santa flies over a twinkling ASCII tree and
 
 - Write your own text on every screen, in English or Korean.
 - Send a private version with a short link while the public card stays the same.
-- A timer counts down to Christmas in Japan (JST), then says "Merry Christmas!" until the new year.
+- A timer counts down to Christmas in Japan, or in a time zone you choose, then says "Merry Christmas!" until the new year.
 
 ## Make your own card
 
@@ -39,6 +39,7 @@ Any field in [src/christmas.config.js](src/christmas.config.js) can go in this f
 
 - `{recipient}` in `greetingTitle` becomes the recipient's name.
 - `\n` in `shakeHint` starts a new line.
+- `timerHoursAheadOfUtc` sets whose midnight the timer counts to: `"9"` for Japan, `"7"` for Vietnam.
 - Fields ending in `ReadAloud` are only spoken by screen readers.
 - `"globeSurprise": "jeju"` puts a dolhareubang, the stone statue of Jeju Island, next to the tree and makes the snow thicker and sparkly. From the third shake on, it sometimes rains tangerines.
 

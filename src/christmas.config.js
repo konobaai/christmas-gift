@@ -9,6 +9,7 @@ export const text = {
   headerName: 'A Christmas Gift',
   headerDate: 'December 25',
   timerOnChristmas: 'Merry Christmas!',
+  timerHoursAheadOfUtc: '9', // not text: whose midnight the timer counts to. Japan is 9, Vietnam is 7
 
   titleLine1: 'Merry',
   titleLine2: 'Christmas.',
