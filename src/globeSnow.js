@@ -10,7 +10,7 @@ function floorAt(x) {
 }
 
 export function createGlobeSnow() {
-  const flakes = Array.from({ length: 170 }, (_, index) => {
+  const flakes = Array.from({ length: 240 }, (_, index) => {
     const x = glass.x + (Math.random() - 0.5) * 171
     return {
       x,

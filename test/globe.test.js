@@ -19,7 +19,7 @@ function readFlakes(snow) {
 test('repeated shakes keep a fixed pool inside the glass and snow settles', () => {
   const snow = createGlobeSnow()
   const rest = readFlakes(snow)
-  assert.equal(rest.length, 170)
+  assert.equal(rest.length, 240)
   snow.stir(1, false)
   assert(snow.step(1 / 60))
   assert.notDeepEqual(readFlakes(snow), rest)
@@ -33,7 +33,7 @@ test('repeated shakes keep a fixed pool inside the glass and snow settles', () =
   }
 
   assert.equal(snow.step(1 / 60), false)
-  assert.equal(readFlakes(snow).length, 170)
+  assert.equal(readFlakes(snow).length, 240)
 })
 
 test('motion ignores incomplete, mild, stale and repeated samples', () => {
