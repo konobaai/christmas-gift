@@ -5,6 +5,7 @@ import { ChristmasScene } from './ChristmasScene.jsx'
 import { SnowGlobeScene } from './SnowGlobeScene.jsx'
 import { snowfall } from './snowfall.js'
 import { useCanvas } from './useCanvas.js'
+import '@fontsource/nanum-myeongjo/400.css'
 import './styles.css'
 
 function App() {

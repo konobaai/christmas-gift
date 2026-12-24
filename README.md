@@ -18,6 +18,8 @@ To send a personal greeting without publishing it, create `greeting.local.json` 
 }
 ```
 
+Korean works in all three fields. Korean names and signatures use Nanum Myeongjo, which is served with the card.
+
 Run `npm run link` and send the link it prints. Edit the file and run it again to make a link for someone else. The greeting is stored in the link itself, after the `#`, so it is not in the repository or the published site. It is encoded but not encrypted: anyone who has the link can read it.
 
 ## Run locally

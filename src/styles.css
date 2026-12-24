@@ -9,6 +9,7 @@
   --muted: #b4c2c3;
   --line: #829a9b35;
   --mono: ui-monospace, Menlo, Consolas, monospace;
+  --serif: Georgia, 'Nanum Myeongjo', serif;
   --opening-duration: 1400ms;
 }
 
@@ -61,7 +62,7 @@ body { margin: 0; }
 
 h1 {
   margin: 0;
-  font: normal clamp(3.6rem, 8.25vw, 8rem)/0.91 Georgia, serif;
+  font: normal clamp(3.6rem, 8.25vw, 8rem)/0.91 var(--serif);
   letter-spacing: -0.08em;
 }
 
@@ -277,11 +278,11 @@ button:focus-visible {
   justify-self: center;
 }
 
-.globe-message { max-width: 31rem; }
+.globe-message { max-width: 31rem; word-break: keep-all; overflow-wrap: anywhere; }
 .globe-message h1 { font-size: clamp(3.25rem, 7.4vw, 6.75rem); }
 .globe-message h1:focus { outline: none; }
 .globe-message p { margin: 1.4rem 0 0; }
-.globe-message .signature { color: var(--gold); font: italic 1.15rem/1.4 Georgia, serif; }
+.globe-message .signature { color: var(--gold); font: italic 1.15rem/1.4 var(--serif); }
 
 .return-link {
   display: inline-flex;
