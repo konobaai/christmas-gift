@@ -1,5 +1,6 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react'
 import { createRoot } from 'react-dom/client'
+import { isGlobe, sceneHash } from './cardLink.js'
 import { ChristmasScene } from './ChristmasScene.jsx'
 import { SnowGlobeScene } from './SnowGlobeScene.jsx'
 import { snowfall } from './snowfall.js'
@@ -8,7 +9,8 @@ import './styles.css'
 
 function App() {
   const [snow] = useCanvas(snowfall)
-  const [opened, setOpened] = useState(() => location.hash === '#globe')
+  const [hash, setHash] = useState(location.hash)
+  const opened = isGlobe(hash)
   const [intro, setIntro] = useState(() => !opened && !matchMedia('(prefers-reduced-motion: reduce)').matches)
   const [delivered, setDelivered] = useState(opened)
   const [reveal, setReveal] = useState(null)
@@ -21,9 +23,8 @@ function App() {
 
   useEffect(() => {
     function navigate() {
-      const globe = location.hash === '#globe'
-      setOpened(globe)
-      if (globe) {
+      setHash(location.hash)
+      if (isGlobe(location.hash)) {
         land()
         finishIntro()
       } else {
@@ -44,15 +45,15 @@ function App() {
   }, [opened, reveal])
 
   function openGift(event) {
-    if (location.hash === '#globe') return
+    if (isGlobe(location.hash)) return
     const button = event.currentTarget.getBoundingClientRect()
     const bounds = stage.current.getBoundingClientRect()
     setReveal({
       '--reveal-x': `${button.left + button.width / 2 - bounds.left}px`,
       '--reveal-y': `${button.top + button.height / 2 - bounds.top}px`,
     })
-    location.hash = 'globe'
-    setOpened(true)
+    location.hash = sceneHash('globe', location.hash)
+    setHash(location.hash)
   }
 
   function finishReveal(event) {
@@ -86,7 +87,7 @@ function App() {
               style={reveal ?? undefined}
               onAnimationEnd={finishReveal}
             >
-              <SnowGlobeScene headingRef={globeHeading} />
+              <SnowGlobeScene hash={hash} headingRef={globeHeading} />
             </div>
           )}
         </div>

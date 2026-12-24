@@ -6,7 +6,19 @@ Tap **Open me** to open the gift. Use **Tap to shake** to stir snow inside the g
 
 ## Personalize the card
 
-Edit the recipient, message, and signature in [src/christmas.config.js](src/christmas.config.js). If the site is published, anyone with the link can read the greeting.
+The public greeting is in [src/christmas.config.js](src/christmas.config.js). Anyone who visits the site can read it.
+
+To send a personal greeting without publishing it, create `greeting.local.json` in the project folder. Git ignores this file.
+
+```json
+{
+  "recipient": "Sam",
+  "message": "Merry Christmas! I hope it snows.",
+  "signature": "Love, Alex"
+}
+```
+
+Run `npm run link` and send the link it prints. Edit the file and run it again to make a link for someone else. The greeting is stored in the link itself, after the `#`, so it is not in the repository or the published site. It is encoded but not encrypted: anyone who has the link can read it.
 
 ## Run locally
 
@@ -27,7 +39,7 @@ npm run build
 npm run preview
 ```
 
-The tests cover snow containment and settling, motion thresholds, and gravity-only readings. The production site is generated in `dist/` and can be served by a static HTTPS host. Both scenes use URL hashes, so they work from a repository subpath and support browser Back and refresh.
+The tests cover personal links, snow containment and settling, motion thresholds, and gravity-only readings. The production site is generated in `dist/` and can be served by a static HTTPS host. Both scenes use URL hashes, so they work from a repository subpath and support browser Back and refresh.
 
 ## Share the card
 

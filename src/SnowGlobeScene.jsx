@@ -1,5 +1,5 @@
 import React, { useCallback, useState } from 'react'
-import { greeting } from './christmas.config.js'
+import { readCard, sceneHash } from './cardLink.js'
 import { globeScene } from './globeScene.js'
 import { createGlobeSnow } from './globeSnow.js'
 import { useCanvas } from './useCanvas.js'
@@ -16,7 +16,8 @@ const motionCopy = {
   unsupported: 'Tap to stir the snow.',
 }
 
-export function SnowGlobeScene({ headingRef }) {
+export function SnowGlobeScene({ hash, headingRef }) {
+  const greeting = readCard(hash)
   const [snow] = useState(createGlobeSnow)
   const setup = useCallback((ctx, width, height) => globeScene(ctx, width, height, snow), [snow])
   const [canvas, redraw] = useCanvas(setup)
@@ -42,7 +43,7 @@ export function SnowGlobeScene({ headingRef }) {
           )}
         </div>
         <p role="status" className="motion-status">{motionCopy[motion.status]}</p>
-        <a className="return-link" href="#christmas"><span aria-hidden="true">←</span> Back to the tree</a>
+        <a className="return-link" href={sceneHash('christmas', hash)}><span aria-hidden="true">←</span> Back to the tree</a>
       </div>
     </main>
   )
