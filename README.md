@@ -50,7 +50,7 @@ npm run short-link snowy-day
 
 This publishes an encrypted copy of the card and prints a link ending in `#snowy-day`. It commits the encrypted file, pushes `main`, and waits about a minute until the card is live.
 
-Choose your own word, with at least 4 lowercase letters, numbers or dashes. To change a card, edit the file and run the command again with the same word. The link stays the same. For another person, use a different word.
+Choose your own word, with at least 4 lowercase letters, numbers or dashes. To change a card, edit the file and run the command again with the same word. The link stays the same. For another person, use a different word and give the card its own file, named after the word: `npm run short-link snowy-day` uses `snowy-day.local.json` if it exists, and `greeting.local.json` if it doesn't. You can publish several cards at once by listing their words.
 
 ## How private is it?
 
