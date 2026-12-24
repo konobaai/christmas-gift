@@ -82,6 +82,7 @@ p { color: var(--muted); line-height: 1.65; }
   position: fixed;
   inset: 0;
   height: 100dvh;
+  background: radial-gradient(ellipse at 70% 62%, #163129 0%, #0e1d25 34%, #08111f 76%);
   pointer-events: none;
 }
 
@@ -92,6 +93,8 @@ canvas {
 }
 
 @media (max-width: 720px) {
+  .page-snow { background: radial-gradient(ellipse at 50% 67%, #163129 0%, #0e1d25 34%, #08111f 76%); }
+
   .delivery {
     grid-template-columns: 1fr;
     min-height: auto;

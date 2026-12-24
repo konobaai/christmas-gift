@@ -13,12 +13,6 @@ export function globeScene(ctx, width, height) {
     ctx.save()
     ctx.scale(width / 420, height / 360)
     const { x, y, radius } = glass
-    const glow = ctx.createRadialGradient(x, y, radius * 0.62, x, y, radius * 1.46)
-    glow.addColorStop(0, '#41697858')
-    glow.addColorStop(1, '#41697800')
-    ctx.fillStyle = glow
-    ctx.fillRect(0, 0, 420, 360)
-
     ctx.save()
     rim(ctx, radius)
     ctx.clip()

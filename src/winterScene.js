@@ -10,12 +10,6 @@ export function winterScene(ctx, width, height, dpr, delivery, onLand) {
   const x = width * 0.5
   const ground = height * groundY
   const treeHeight = Math.min(width * 0.83, height * 0.73)
-  const glow = bg.createRadialGradient(x, ground - treeHeight * 0.36, 0, x, ground - treeHeight * 0.36, treeHeight * 0.8)
-  glow.addColorStop(0, '#22483c80')
-  glow.addColorStop(1, '#18312b00')
-  bg.fillStyle = glow
-  bg.fillRect(0, 0, width, height)
-
   for (let i = 0; i < 82; i += 1) {
     const point = ((i * 197 + 17) % 401) / 401
     const level = ((i * 89 + 29) % 293) / 293
