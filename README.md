@@ -103,4 +103,4 @@ Every push to `main` runs the tests and publishes the site with [GitHub Actions]
 
 ## Credits
 
-The look of the tree was inspired by the [ASCII Christmas overlay](https://github.com/x-ify/disposable/tree/main/tools/ascii-christmas-overlay). The artwork and code here were written for this card. Korean headings use [Song Myung](https://fonts.google.com/specimen/Song+Myung).
+The look of the tree was inspired by the [ASCII Christmas overlay](https://github.com/x-ify/disposable/tree/main/tools/ascii-christmas-overlay). The artwork and code here were written for this card. Korean headings use [Gowun Batang](https://fonts.google.com/specimen/Gowun+Batang).

@@ -8,7 +8,7 @@ import { SnowGlobeScene } from './SnowGlobeScene.jsx'
 import { snowfall } from './snowfall.js'
 import { useCanvas } from './useCanvas.js'
 import { useDeviceMotion } from './useDeviceMotion.js'
-import '@fontsource/song-myung/400.css'
+import '@fontsource/gowun-batang/700.css'
 import './styles.css'
 
 const word = wordIn(location.hash)
@@ -18,7 +18,7 @@ const privateText = word && await openCard(word)
 const first = privateText || readCard(location.hash)
 const headings = ['shakePopupTitle', 'titleLine1', 'titleLine2', 'greetingTitle', 'recipient', 'signature'].map(field => first[field]).join('')
 await Promise.race([
-  document.fonts.load("1em 'Song Myung'", headings).catch(() => {}),
+  document.fonts.load("1em 'Gowun Batang'", headings).catch(() => {}),
   new Promise(resolve => setTimeout(resolve, 5000)),
 ])
 
