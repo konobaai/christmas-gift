@@ -9,6 +9,7 @@
   --muted: #b4c2c3;
   --line: #829a9b35;
   --mono: ui-monospace, Menlo, Consolas, monospace;
+  --opening-duration: 1400ms;
 }
 
 * { box-sizing: border-box; }
@@ -65,6 +66,51 @@ h1 {
 }
 
 h1 span { color: var(--gold); }
+
+.delivery-title { width: max-content; }
+
+.delivery-title-line {
+  display: block;
+  width: max-content;
+  color: inherit;
+}
+
+.opening-intro .delivery-title {
+  animation: opening-title var(--opening-duration) both;
+}
+
+.opening-intro .delivery-title-line:first-child {
+  animation: opening-title-line var(--opening-duration) both;
+}
+
+.opening-snow,
+.opening-intro .masthead,
+.opening-intro .greeting p,
+.opening-intro .winter-art {
+  animation: opening-scene var(--opening-duration) ease-out both;
+}
+
+@keyframes opening-title {
+  0%, 38% {
+    transform: translate(var(--opening-x, 0px), var(--opening-y, 0px));
+    animation-timing-function: cubic-bezier(0.23, 0.8, 0.26, 1);
+  }
+  100% { transform: translate(0, 0); }
+}
+
+@keyframes opening-title-line {
+  0%, 38% {
+    transform: translateX(var(--opening-line-x, 0px));
+    animation-timing-function: cubic-bezier(0.23, 0.8, 0.26, 1);
+  }
+  100% { transform: translateX(0); }
+}
+
+@keyframes opening-scene {
+  0%, 53% { opacity: 0; }
+  100% { opacity: 1; }
+}
+
 p { color: var(--muted); line-height: 1.65; }
 
 .greeting p {

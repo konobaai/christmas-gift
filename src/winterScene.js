@@ -25,7 +25,7 @@ export function winterScene(ctx, width, height, dpr, delivery, onLand) {
   return (now, reduced) => {
     ctx.clearRect(0, 0, width, height)
     ctx.drawImage(backdrop, 0, 0, width, height)
-    const elapsed = now - delivery.start
+    const elapsed = delivery.start === null ? 0 : now - delivery.start
     drawTreeLights(ctx, x, ground, treeHeight, reduced ? 0 : elapsed / 1000)
 
     if (!delivery.finished && (reduced || drawDelivery(ctx, width, height, elapsed))) {

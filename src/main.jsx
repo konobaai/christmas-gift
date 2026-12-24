@@ -9,24 +9,30 @@ import './styles.css'
 function App() {
   const [snow] = useCanvas(snowfall)
   const [opened, setOpened] = useState(() => location.hash === '#globe')
+  const [intro, setIntro] = useState(() => !opened && !matchMedia('(prefers-reduced-motion: reduce)').matches)
   const [delivered, setDelivered] = useState(opened)
   const [reveal, setReveal] = useState(null)
   const stage = useRef(null)
   const globeHeading = useRef(null)
   const gift = useRef(null)
   const visitedGlobe = useRef(opened)
+  const finishIntro = useCallback(() => setIntro(false), [])
   const land = useCallback(() => setDelivered(true), [])
 
   useEffect(() => {
     function navigate() {
       const globe = location.hash === '#globe'
       setOpened(globe)
-      if (globe) land()
-      else setReveal(null)
+      if (globe) {
+        land()
+        finishIntro()
+      } else {
+        setReveal(null)
+      }
     }
     window.addEventListener('hashchange', navigate)
     return () => window.removeEventListener('hashchange', navigate)
-  }, [land])
+  }, [finishIntro, land])
 
   useEffect(() => {
     if (opened && !reveal) {
@@ -55,8 +61,8 @@ function App() {
 
   return (
     <>
-      <canvas className="page-snow" ref={snow} aria-hidden="true" />
-      <div className="page">
+      <canvas className={intro ? 'page-snow opening-snow' : 'page-snow'} ref={snow} aria-hidden="true" />
+      <div className={intro ? 'page opening-intro' : 'page'}>
         <header className="masthead">
           <span className="brand"><span aria-hidden="true">✦</span> A Christmas Gift</span>
           <time dateTime="12-25">December 25</time>
@@ -64,7 +70,14 @@ function App() {
         <div className="scene-stack" ref={stage}>
           {(!opened || reveal) && (
             <div className="scene-layer" inert={opened}>
-              <ChristmasScene delivered={delivered} onLand={land} onOpen={openGift} giftRef={gift} />
+              <ChristmasScene
+                intro={intro}
+                onIntroEnd={finishIntro}
+                delivered={delivered}
+                onLand={land}
+                onOpen={openGift}
+                giftRef={gift}
+              />
             </div>
           )}
           {opened && (
