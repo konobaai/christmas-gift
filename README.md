@@ -1,0 +1,36 @@
+# A Christmas Gift
+
+An iPhone-first Christmas card you can share as a web link. Santa flies over a twinkling ASCII tree and leaves a present. Opening it reveals a personal greeting and a snow globe. One continuous snowfall fills the sky behind both scenes.
+
+Tap **Open me** to open the gift. Use **Tap to shake** to stir snow inside the globe. On a supported phone, **Enable shake** lets you stir it by gently shaking the phone. The browser requests motion access only when you press that button. Motion access needs HTTPS on a phone. [Device motion permissions](https://developer.mozilla.org/en-US/docs/Web/API/DeviceMotionEvent/requestPermission_static)
+
+## Personalize the card
+
+Edit the recipient, message, and signature in [src/christmas.config.js](src/christmas.config.js). If the site is published, anyone with the link can read the greeting.
+
+## Run locally
+
+Use Node.js 22.12 or later.
+
+```sh
+npm ci
+npm run dev
+```
+
+Open the URL printed by Vite. Add `#globe` to visit the second scene directly.
+
+## Test and build
+
+```sh
+npm test
+npm run build
+npm run preview
+```
+
+The tests cover snow containment and settling, motion thresholds, and gravity-only readings. The production site is generated in `dist/` and can be served by a static HTTPS host. Both scenes use URL hashes, so they work from a repository subpath and support browser Back and refresh.
+
+## How it works
+
+React handles the greeting, gift button, navigation, and permission controls. Canvas 2D draws the tree, sleigh, sky, and globe. iPhone safe areas and touch targets are handled in CSS. With Reduce Motion enabled, the sky and tree stay still, the gift is available immediately, and a tap produces a short, gentle flurry.
+
+The ASCII Christmas overlay was the visual reference. The artwork and renderers here were written for this card. [Reference](https://github.com/x-ify/disposable/tree/main/tools/ascii-christmas-overlay)
