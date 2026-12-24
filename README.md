@@ -1,6 +1,6 @@
 # A Christmas Gift
 
-An iPhone-first Christmas card you can share as a web link. Santa flies over a twinkling ASCII tree and leaves a present. Opening it reveals a personal greeting and a snow globe. One continuous snowfall fills the sky behind both scenes.
+An iPhone-first Christmas card you can share as a web link. The greeting opens in the center and glides into place as a twinkling ASCII tree fades in. Santa then flies over the tree and leaves a present. Opening it reveals a personal greeting and a snow globe. One continuous snowfall fills the sky behind both scenes.
 
 Tap **Open me** to open the gift. Use **Tap to shake** to stir snow inside the globe. On a supported phone, **Enable shake** lets you stir it by gently shaking the phone. The browser requests motion access only when you press that button. Motion access needs HTTPS on a phone. [Device motion permissions](https://developer.mozilla.org/en-US/docs/Web/API/DeviceMotionEvent/requestPermission_static)
 
@@ -28,6 +28,10 @@ npm run preview
 ```
 
 The tests cover snow containment and settling, motion thresholds, and gravity-only readings. The production site is generated in `dist/` and can be served by a static HTTPS host. Both scenes use URL hashes, so they work from a repository subpath and support browser Back and refresh.
+
+## Share the card
+
+Open the [Christmas card](https://konobaai.github.io/christmas-gift/) on GitHub Pages. Pushes to `main` run the tests and publish the production build.
 
 ## How it works
 
