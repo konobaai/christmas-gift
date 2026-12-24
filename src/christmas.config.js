@@ -27,4 +27,6 @@ export const text = {
   globeReadAloud: 'Stir the snow',
 
   backLink: 'Back to the tree',
+
+  globeSurprise: 'none', // not text: 'jeju' puts a stone grandfather in the globe, and sometimes it rains tangerines
 }

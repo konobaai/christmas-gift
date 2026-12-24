@@ -1,6 +1,7 @@
 import { drawTree, drawTreeLights } from './tree.js'
 
 import { glass } from './globeSnow.js'
+import { drawHareubang } from './hareubang.js'
 
 function rim(ctx, radius) {
   ctx.beginPath()
@@ -98,7 +99,7 @@ function drawFrame(ctx) {
   ctx.fillText('✦', x, 317)
 }
 
-export function globeScene(ctx, width, height, snow) {
+export function globeScene(ctx, width, height, snow, jeju) {
   const background = makeLayer(ctx.canvas)
   const tree = makeLayer(ctx.canvas)
   const frame = makeLayer(ctx.canvas)
@@ -109,6 +110,7 @@ export function globeScene(ctx, width, height, snow) {
   const treeContext = tree.getContext('2d')
   drawTree(treeContext, glass.x, 271, 172)
   drawTreeLights(treeContext, glass.x, 271, 172, 0)
+  if (jeju) drawHareubang(treeContext, 142, 276, 64)
   drawFrame(frame.getContext('2d'))
 
   let previous = performance.now()

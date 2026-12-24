@@ -38,7 +38,14 @@ export function createShakeDetector() {
   }
 }
 
-export function useDeviceMotion(onShake) {
+// How far the screen leans sideways: -1 is left edge down, 1 is right edge down.
+export function sideways({ beta, gamma }, screenAngle = 0) {
+  if (!Number.isFinite(beta) || !Number.isFinite(gamma)) return null
+  const [front, side, turn] = [beta, gamma, screenAngle].map(degrees => degrees * Math.PI / 180)
+  return Math.cos(front) * Math.sin(side) * Math.cos(turn) + Math.sin(front) * Math.sin(turn)
+}
+
+export function useDeviceMotion(onShake, onTilt) {
   const supported = window.isSecureContext && typeof window.DeviceMotionEvent !== 'undefined'
   const needsPermission = supported && typeof window.DeviceMotionEvent.requestPermission === 'function'
   const touch = window.matchMedia('(pointer: coarse)').matches
@@ -62,9 +69,18 @@ export function useDeviceMotion(onShake) {
       if (strength) onShake(strength)
     }
 
+    function lean(event) {
+      const side = sideways(event, window.screen.orientation?.angle)
+      if (side !== null) onTilt(side)
+    }
+
     window.addEventListener('devicemotion', receive)
-    return () => window.removeEventListener('devicemotion', receive)
-  }, [listening, reduced, onShake])
+    window.addEventListener('deviceorientation', lean)
+    return () => {
+      window.removeEventListener('devicemotion', receive)
+      window.removeEventListener('deviceorientation', lean)
+    }
+  }, [listening, reduced, onShake, onTilt])
 
   async function enable() {
     try {

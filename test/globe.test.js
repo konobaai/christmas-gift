@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { createGlobeSnow, glass } from '../src/globeSnow.js'
-import { createShakeDetector } from '../src/useDeviceMotion.js'
+import { createShakeDetector, sideways } from '../src/useDeviceMotion.js'
 
 function readFlakes(snow) {
   const positions = []
@@ -34,6 +34,69 @@ test('repeated shakes keep a fixed pool inside the glass and snow settles', () =
 
   assert.equal(snow.step(1 / 60), false)
   assert.equal(readFlakes(snow).length, 240)
+})
+
+test('leaning waits for a shake, then slides resting snow to the low side inside the glass', () => {
+  const snow = createGlobeSnow()
+  const sides = () => readFlakes(snow).map(([x]) => x - glass.x)
+  const mean = values => values.reduce((sum, value) => sum + value, 0) / values.length
+  const settle = () => {
+    for (let frame = 0; frame < 600; frame += 1) {
+      snow.step(1 / 60)
+      for (const [x, y] of readFlakes(snow)) assert(Math.hypot(x - glass.x, y - glass.y) <= glass.radius)
+    }
+    assert.equal(snow.step(1 / 60), false)
+  }
+
+  assert.equal(snow.tilt(0.6), false)
+  assert.equal(snow.step(1 / 60), false)
+  snow.stir(1, false)
+  settle()
+
+  const rest = sides()
+  assert(snow.tilt(0.08))
+  settle()
+  assert(mean(sides().map((x, index) => Math.abs(x - rest[index]))) < 3)
+
+  for (const side of [0.55, -0.35, 0.35]) {
+    assert(snow.tilt(side))
+    assert.equal(snow.tilt(side + 0.01), false)
+    settle()
+    assert(mean(sides()) * Math.sign(side) > 25, `${mean(sides())} at ${side}`)
+  }
+})
+
+test('tangerines fall only in the Jeju globe, and never in the first two shakes', t => {
+  const kinds = (jeju, luck) => {
+    const snow = createGlobeSnow(jeju)
+    const seen = []
+    for (let shake = 0; shake < 4; shake += 1) {
+      const random = t.mock.method(Math, 'random', () => luck)
+      for (let again = 0; again < 5; again += 1) {
+        snow.stir(1, false)
+        for (let frame = 0; frame < 20; frame += 1) snow.step(1 / 60)
+      }
+      random.mock.restore()
+      const colors = new Set()
+      snow.draw({ beginPath() {}, moveTo() {}, arc() {}, fill() { colors.add(this.fillStyle) } }, true)
+      seen.push(colors.has('#f58a1f') ? 'tangerines' : 'snow')
+      for (let frame = 0; frame < 120; frame += 1) snow.step(1 / 60)
+    }
+    return seen.join(' ')
+  }
+  assert.equal(kinds(true, 0.1), 'snow snow tangerines tangerines')
+  assert.equal(kinds(true, 0.9), 'snow snow snow snow')
+  assert.equal(kinds(false, 0.1), 'snow snow snow snow')
+})
+
+test('leaning is read the same way however the phone is held', () => {
+  const near = (value, expected) => assert(Math.abs(value - expected) < 1e-9, `${value} is not ${expected}`)
+  near(sideways({ beta: 0, gamma: 30 }), 0.5)
+  near(sideways({ beta: 90, gamma: 30 }), 0)
+  near(sideways({ beta: 120, gamma: -90 }), 0.5)
+  near(sideways({ beta: 30, gamma: 0 }, 90), 0.5)
+  near(sideways({ beta: -30, gamma: 0 }, 270), 0.5)
+  assert.equal(sideways({ beta: null, gamma: null }), null)
 })
 
 test('motion ignores incomplete, mild, stale and repeated samples', () => {

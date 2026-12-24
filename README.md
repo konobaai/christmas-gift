@@ -1,6 +1,6 @@
 # A Christmas Gift
 
-A Christmas card you send as a link. Santa flies over a twinkling ASCII tree and drops off a present. Inside is a letter and a snow globe that snows when you shake your phone.
+A Christmas card you send as a link. Santa flies over a twinkling ASCII tree and drops off a present. Inside is a letter and a snow globe that snows when you shake your phone and slides its snow when you tilt it.
 
 **[Open the card](https://konobaai.github.io/christmas-gift/)** (best on a phone)
 
@@ -39,6 +39,7 @@ Any field in [src/christmas.config.js](src/christmas.config.js) can go in this f
 
 - `{recipient}` in `greetingTitle` becomes the recipient's name.
 - Fields ending in `ReadAloud` are only spoken by screen readers.
+- `"globeSurprise": "jeju"` puts a dolhareubang, the stone statue of Jeju Island, next to the tree. From the third shake on, it sometimes rains tangerines.
 
 **3. Get a link**
 
@@ -62,13 +63,13 @@ Choose your own word, with at least 4 lowercase letters, numbers or dashes. To c
 - Don't write the word in this repository. It is the only key.
 - Long links publish nothing, but some apps cut them off. A cut link shows the public card.
 
-## Shaking the phone
+## Shaking and tilting
 
-iPhones ask for permission before a page can feel motion, and only after a tap. That is why the card opens with a popup. Choose **Enable shake**, then allow motion access.
+iPhones ask for permission before a page can feel motion, and only after a tap. That is why the card opens with a popup. Choose **Enable shake**, then allow motion access. It covers both shaking and tilting. Tilting starts to work after the first shake.
 
 If shaking does nothing, tap the globe. That also works on computers and after choosing **Not now**. If access was declined by mistake, try the link in a private tab.
 
-With Reduce Motion turned on, there is no popup and shaking is off. The sky and tree stay still, the present is there right away, and tapping the globe makes a short, gentle flurry.
+With Reduce Motion turned on, there is no popup, and shaking and tilting are off. The sky and tree stay still, the present is there right away, and tapping the globe makes a short, gentle flurry.
 
 ## Work on the code
 
@@ -89,7 +90,7 @@ The card uses React for the page and Canvas 2D for the drawings, with no server.
 | Colors, fonts and layout | [src/styles.css](src/styles.css) |
 | Tree, Santa and falling snow | [src/tree.js](src/tree.js), [src/santa.js](src/santa.js), [src/snowfall.js](src/snowfall.js) |
 | Snow globe | [src/globeScene.js](src/globeScene.js), [src/globeSnow.js](src/globeSnow.js) |
-| Shake sensitivity | [src/useDeviceMotion.js](src/useDeviceMotion.js) |
+| Shake and tilt sensing | [src/useDeviceMotion.js](src/useDeviceMotion.js) |
 | Private links | [src/cardLink.js](src/cardLink.js), [scripts/link.js](scripts/link.js) |
 
 Every push to `main` runs the tests and publishes the site with [GitHub Actions](.github/workflows/pages.yml).

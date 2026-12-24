@@ -53,8 +53,11 @@ function Welcome({ text, motion, onDone }) {
 
 function App() {
   const [snow] = useCanvas(snowfall)
-  const shakeGlobe = useRef(null)
-  const motion = useDeviceMotion(useCallback(strength => shakeGlobe.current?.(strength), []))
+  const globe = useRef(null)
+  const motion = useDeviceMotion(
+    useCallback(strength => globe.current?.stir(strength), []),
+    useCallback(side => globe.current?.tilt(side), []),
+  )
   const [welcomes] = useState(motion.needsPermission)
   const [asking, setAsking] = useState(welcomes)
   const [hash, setHash] = useState(location.hash)
@@ -146,7 +149,7 @@ function App() {
               style={reveal ?? undefined}
               onAnimationEnd={finishReveal}
             >
-              <SnowGlobeScene text={text} hash={hash} headingRef={globeHeading} onShakeRef={shakeGlobe} />
+              <SnowGlobeScene text={text} hash={hash} headingRef={globeHeading} motionRef={globe} />
             </div>
           )}
         </div>

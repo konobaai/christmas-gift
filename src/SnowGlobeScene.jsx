@@ -5,9 +5,10 @@ import { globeScene } from './globeScene.js'
 import { createGlobeSnow } from './globeSnow.js'
 import { useCanvas } from './useCanvas.js'
 
-export function SnowGlobeScene({ text, hash, headingRef, onShakeRef }) {
-  const [snow] = useState(createGlobeSnow)
-  const setup = useCallback((ctx, width, height) => globeScene(ctx, width, height, snow), [snow])
+export function SnowGlobeScene({ text, hash, headingRef, motionRef }) {
+  const jeju = text.globeSurprise === 'jeju'
+  const [snow] = useState(() => createGlobeSnow(jeju))
+  const setup = useCallback((ctx, width, height) => globeScene(ctx, width, height, snow, jeju), [snow, jeju])
   const [canvas, redraw] = useCanvas(setup)
   const stir = useCallback(strength => {
     snow.stir(strength, window.matchMedia('(prefers-reduced-motion: reduce)').matches)
@@ -15,9 +16,9 @@ export function SnowGlobeScene({ text, hash, headingRef, onShakeRef }) {
   }, [snow, redraw])
 
   useEffect(() => {
-    onShakeRef.current = stir
-    return () => { onShakeRef.current = null }
-  }, [onShakeRef, stir])
+    motionRef.current = { stir, tilt: side => { if (snow.tilt(side)) redraw.current?.() } }
+    return () => { motionRef.current = null }
+  }, [motionRef, stir, snow, redraw])
 
   return (
     <main className="globe">
