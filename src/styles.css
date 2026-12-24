@@ -177,9 +177,78 @@ button:focus-visible {
 
 .gift:hover .gift-label { background: #27303b; }
 
-.gift-note { padding-block: 5rem; }
-.gift-note a { color: var(--gold); }
-
 @media (max-width: 720px) {
   .greeting .delivery-status { margin-top: 0.7rem; }
+}
+
+.scene-stack { display: grid; }
+.scene-layer { grid-area: 1 / 1; }
+
+.globe-reveal {
+  z-index: 3;
+  background: #08111f;
+  animation: globe-reveal 760ms cubic-bezier(0.22, 0.7, 0.24, 1) both;
+}
+
+.scene-layer[inert] .gift-box { animation: gift-lift 400ms ease-out both; }
+
+@keyframes globe-reveal {
+  from { clip-path: circle(0 at var(--reveal-x) var(--reveal-y)); }
+  to { clip-path: circle(150vmax at var(--reveal-x) var(--reveal-y)); }
+}
+
+@keyframes gift-lift {
+  to { translate: 0 -10px; box-shadow: 0 0 36px 9px #ffce6d88; }
+}
+
+@keyframes globe-fade { from { opacity: 0; } }
+
+.globe {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  align-items: center;
+  gap: clamp(1.25rem, 4vw, 4rem);
+  min-height: min(48rem, calc(100svh - 7rem));
+}
+
+.globe-art {
+  width: min(100%, 39rem);
+  aspect-ratio: 420 / 360;
+  justify-self: center;
+}
+
+.globe-message { max-width: 31rem; }
+.globe-message h1 { font-size: clamp(3.25rem, 7.4vw, 6.75rem); }
+.globe-message h1:focus { outline: none; }
+.globe-message p { margin: 1.4rem 0 0; }
+.globe-message .signature { color: var(--gold); font: italic 1.15rem/1.4 Georgia, serif; }
+
+.return-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  margin-top: 0.75rem;
+  color: var(--muted);
+  font: 0.72rem/1.2 var(--mono);
+  text-underline-offset: 4px;
+}
+
+@media (max-width: 720px) {
+  .globe {
+    grid-template-columns: 1fr;
+    gap: 0;
+    min-height: auto;
+    padding-top: 0.75rem;
+    text-align: center;
+  }
+
+  .globe-message { justify-self: center; }
+  .globe-message p { margin-top: 0.8rem; }
+  .globe-art { max-width: 25rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .globe-reveal { animation: globe-fade 120ms ease-out both; }
+  .scene-layer[inert] .gift-box { animation: none; }
 }

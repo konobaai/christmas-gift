@@ -1,21 +1,54 @@
-import React, { useCallback, useEffect, useState } from 'react'
+import React, { useCallback, useEffect, useRef, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import { ChristmasScene } from './ChristmasScene.jsx'
+import { SnowGlobeScene } from './SnowGlobeScene.jsx'
 import './styles.css'
 
 function App() {
   const [opened, setOpened] = useState(() => location.hash === '#globe')
   const [delivered, setDelivered] = useState(opened)
+  const [reveal, setReveal] = useState(null)
+  const stage = useRef(null)
+  const globeHeading = useRef(null)
+  const gift = useRef(null)
+  const visitedGlobe = useRef(opened)
   const land = useCallback(() => setDelivered(true), [])
 
   useEffect(() => {
     function navigate() {
-      setOpened(location.hash === '#globe')
-      if (location.hash === '#globe') land()
+      const globe = location.hash === '#globe'
+      setOpened(globe)
+      if (globe) land()
+      else setReveal(null)
     }
     window.addEventListener('hashchange', navigate)
     return () => window.removeEventListener('hashchange', navigate)
   }, [land])
+
+  useEffect(() => {
+    if (opened && !reveal) {
+      visitedGlobe.current = true
+      globeHeading.current?.focus({ preventScroll: true })
+    } else if (!opened && visitedGlobe.current) {
+      gift.current?.focus({ preventScroll: true })
+    }
+  }, [opened, reveal])
+
+  function openGift(event) {
+    if (location.hash === '#globe') return
+    const button = event.currentTarget.getBoundingClientRect()
+    const bounds = stage.current.getBoundingClientRect()
+    setReveal({
+      '--reveal-x': `${button.left + button.width / 2 - bounds.left}px`,
+      '--reveal-y': `${button.top + button.height / 2 - bounds.top}px`,
+    })
+    location.hash = 'globe'
+    setOpened(true)
+  }
+
+  function finishReveal(event) {
+    if (event.target === event.currentTarget) setReveal(null)
+  }
 
   return (
     <div className="page">
@@ -23,15 +56,22 @@ function App() {
         <span className="brand"><span aria-hidden="true">✦</span> A Christmas Gift</span>
         <time dateTime="12-25">December 25</time>
       </header>
-      {opened ? (
-        <main className="gift-note">
-          <h1>For you<span>.</span></h1>
-          <p>May the season bring you warm wishes and a little magic.</p>
-          <a href="#christmas">Back to the tree</a>
-        </main>
-      ) : (
-        <ChristmasScene delivered={delivered} onLand={land} onOpen={() => { location.hash = 'globe' }} />
-      )}
+      <div className="scene-stack" ref={stage}>
+        {(!opened || reveal) && (
+          <div className="scene-layer" inert={opened}>
+            <ChristmasScene delivered={delivered} onLand={land} onOpen={openGift} giftRef={gift} />
+          </div>
+        )}
+        {opened && (
+          <div
+            className={reveal ? 'scene-layer globe-reveal' : 'scene-layer'}
+            style={reveal ?? undefined}
+            onAnimationEnd={finishReveal}
+          >
+            <SnowGlobeScene headingRef={globeHeading} />
+          </div>
+        )}
+      </div>
     </div>
   )
 }

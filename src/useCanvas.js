@@ -18,7 +18,7 @@ export function useCanvas(setup, onUnavailable) {
 
     function frame(now) {
       if (now - lastPaint >= 32) {
-        paint(now, motion.matches)
+        if (paint(now, motion.matches) === false) return
         lastPaint = now
       }
       raf = requestAnimationFrame(frame)
@@ -27,8 +27,8 @@ export function useCanvas(setup, onUnavailable) {
     function refresh() {
       cancelAnimationFrame(raf)
       if (!paint || document.hidden) return
-      paint(performance.now(), motion.matches)
-      if (!motion.matches) raf = requestAnimationFrame(frame)
+      const animating = paint(performance.now(), motion.matches) !== false
+      if (animating && !motion.matches) raf = requestAnimationFrame(frame)
     }
 
     function resize() {

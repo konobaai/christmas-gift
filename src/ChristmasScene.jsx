@@ -3,7 +3,7 @@ import { giftX, groundY } from './santa.js'
 import { useCanvas } from './useCanvas.js'
 import { winterScene } from './winterScene.js'
 
-export function ChristmasScene({ delivered, onLand, onOpen }) {
+export function ChristmasScene({ delivered, onLand, onOpen, giftRef }) {
   const delivery = useRef({ start: performance.now(), finished: delivered })
   const setup = useCallback(
     (context, width, height, dpr) => winterScene(context, width, height, dpr, delivery.current, onLand),
@@ -24,6 +24,7 @@ export function ChristmasScene({ delivered, onLand, onOpen }) {
         <canvas ref={canvas} aria-hidden="true" />
         {delivered && (
           <button
+            ref={giftRef}
             type="button"
             className="gift"
             aria-label="Open your Christmas present"
