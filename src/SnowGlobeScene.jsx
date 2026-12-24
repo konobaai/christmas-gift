@@ -6,7 +6,7 @@ import { useCanvas } from './useCanvas.js'
 import { useDeviceMotion } from './useDeviceMotion.js'
 
 const motionCopy = {
-  idle: 'Gently shake your phone to make it snow.',
+  idle: 'On a phone, tap Enable shake first, then shake gently.',
   requesting: 'Waiting for motion permission…',
   checking: 'Checking for motion readings…',
   ready: 'Shake your phone to stir the snow.',

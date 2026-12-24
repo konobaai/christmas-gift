@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 
 const axes = ['x', 'y', 'z']
+const shakeThreshold = 5 // m/s²: a gentle shake peaks near 7, walking near 2
 
 function vector(source) {
   return source && axes.every(axis => Number.isFinite(source[axis]))
@@ -31,9 +32,9 @@ export function createShakeDetector() {
     }
 
     const strength = Math.hypot(...acceleration)
-    if (strength < 9.5 || now - lastShake < 320) return 0
+    if (strength < shakeThreshold || now - lastShake < 320) return 0
     lastShake = now
-    return Math.min(1.25, 0.55 + (strength - 9.5) / 24)
+    return Math.min(1.25, 0.55 + (strength - shakeThreshold) / 24)
   }
 }
 

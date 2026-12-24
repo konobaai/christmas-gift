@@ -48,6 +48,26 @@ test('motion ignores incomplete, mild, stale and repeated samples', () => {
   assert.equal(detect(sample(500, { x: 0, y: 100, z: 0 }), 500), 1.25)
 })
 
+test('a gentle shake counts but a walking sway does not', () => {
+  const swing = (peak, hertz, gravityOnly) => {
+    const detect = createShakeDetector()
+    let shakes = 0
+    for (let time = 10; time < 2010; time += 1000 / 60) {
+      const x = peak * Math.sin(2 * Math.PI * hertz * time / 1000)
+      const reading = gravityOnly
+        ? { accelerationIncludingGravity: { x, y: 0, z: 9.8 } }
+        : { acceleration: { x, y: 0, z: 0 } }
+      if (detect({ timeStamp: time, ...reading }, time) > 0) shakes += 1
+    }
+    return shakes
+  }
+
+  for (const gravityOnly of [false, true]) {
+    assert(swing(7.4, 2.5, gravityOnly) > 0)
+    assert.equal(swing(1.6, 2, gravityOnly), 0)
+  }
+})
+
 test('gravity-only readings detect a sharp shake after a still reading', () => {
   const detect = createShakeDetector()
   const sample = (timeStamp, z) => ({ timeStamp, accelerationIncludingGravity: { x: 0, y: 0, z } })
