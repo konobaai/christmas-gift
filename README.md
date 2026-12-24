@@ -38,8 +38,9 @@ Create `greeting.local.json` in the project folder. Git ignores this file, so yo
 Any field in [src/christmas.config.js](src/christmas.config.js) can go in this file, from the first popup to the last link. Fields you leave out keep the public text.
 
 - `{recipient}` in `greetingTitle` becomes the recipient's name.
+- `\n` in `shakeHint` starts a new line.
 - Fields ending in `ReadAloud` are only spoken by screen readers.
-- `"globeSurprise": "jeju"` puts a dolhareubang, the stone statue of Jeju Island, next to the tree. From the third shake on, it sometimes rains tangerines.
+- `"globeSurprise": "jeju"` puts a dolhareubang, the stone statue of Jeju Island, next to the tree and makes the snow thicker and sparkly. From the third shake on, it sometimes rains tangerines.
 
 **3. Get a link**
 

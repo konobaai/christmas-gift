@@ -114,7 +114,7 @@ export function globeScene(ctx, width, height, snow, jeju) {
   drawFrame(frame.getContext('2d'))
 
   let previous = performance.now()
-  return now => {
+  return (now, reduced) => {
     const animating = snow.step(Math.min(80, now - previous) / 1000)
     previous = now
     ctx.clearRect(0, 0, width, height)
@@ -124,7 +124,7 @@ export function globeScene(ctx, width, height, snow, jeju) {
     ctx.scale(width / 420, height / 360)
     rim(ctx, glass.radius - 1)
     ctx.clip()
-    snow.draw(ctx, false)
+    snow.draw(ctx, false, reduced ? undefined : now)
     ctx.restore()
 
     ctx.drawImage(tree, 0, 0, width, height)
@@ -132,10 +132,10 @@ export function globeScene(ctx, width, height, snow, jeju) {
     ctx.scale(width / 420, height / 360)
     rim(ctx, glass.radius - 1)
     ctx.clip()
-    snow.draw(ctx, true)
+    snow.draw(ctx, true, reduced ? undefined : now)
     ctx.restore()
 
     ctx.drawImage(frame, 0, 0, width, height)
-    return animating
+    return animating || (!reduced && snow.sparkles())
   }
 }

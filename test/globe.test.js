@@ -36,6 +36,29 @@ test('repeated shakes keep a fixed pool inside the glass and snow settles', () =
   assert.equal(readFlakes(snow).length, 240)
 })
 
+test('only the Jeju globe has thicker, sparkling snow, and tangerines stay plain', t => {
+  const look = (snow, now) => {
+    let dots = 0
+    let sparks = 0
+    const ctx = { beginPath() {}, moveTo() {}, fill() {}, arc() { dots += 1 }, quadraticCurveTo() { sparks += 1 } }
+    snow.draw(ctx, false, now)
+    snow.draw(ctx, true, now)
+    return [dots, sparks > 0]
+  }
+  assert.deepEqual(look(createGlobeSnow(), 5000), [240, false])
+  const jeju = createGlobeSnow(true)
+  assert.deepEqual(look(jeju, 5000), [380, true])
+  assert.deepEqual(look(jeju, undefined), [380, false])
+
+  t.mock.method(Math, 'random', () => 0.1)
+  for (let shake = 0; shake < 3; shake += 1) {
+    jeju.stir(1, false)
+    for (let frame = 0; frame < 120; frame += 1) jeju.step(1 / 60)
+  }
+  assert.deepEqual(look(jeju, 5000), [240 * 3, false])
+  assert.equal(jeju.sparkles(), false)
+})
+
 test('leaning waits for a shake, then slides resting snow to the low side inside the glass', () => {
   const snow = createGlobeSnow()
   const sides = () => readFlakes(snow).map(([x]) => x - glass.x)

@@ -14,7 +14,7 @@ function slopeAt(x) {
 }
 
 export function createGlobeSnow(jeju = false) {
-  const flakes = Array.from({ length: 240 }, (_, index) => {
+  const flakes = Array.from({ length: jeju ? 380 : 240 }, (_, index) => {
     const x = glass.x + (Math.random() - 0.5) * 171
     return {
       x,
@@ -23,6 +23,7 @@ export function createGlobeSnow(jeju = false) {
       vy: 0,
       size: 0.55 + Math.random() * 1.55,
       front: index % 3 !== 0,
+      glint: Math.random(),
       layer: Math.random(), // height in the heap when the globe leans
       spread: 0.5 + Math.random() * 1.1, // higher stops sooner on the way to the low side
     }
@@ -108,7 +109,7 @@ export function createGlobeSnow(jeju = false) {
 
   function drawTangerines(ctx, front) {
     const [peel, shine, leaf] = front ? ['#f58a1f', '#ffb75e', '#4f9a4c'] : ['#c76a1c', '#dd8636', '#3a7440']
-    for (const flake of flakes) {
+    for (const flake of flakes.slice(0, 240)) {
       if (flake.front !== front) continue
       const radius = 1.4 + flake.size * 1.5
       const dot = (color, dx, dy, scale) => {
@@ -123,7 +124,31 @@ export function createGlobeSnow(jeju = false) {
     }
   }
 
-  function draw(ctx, front) {
+  function drawSparkles(ctx, front, now) {
+    for (const warm of [false, true]) {
+      ctx.fillStyle = warm ? '#ffe2a0' : '#ffffff'
+      ctx.beginPath()
+      flakes.forEach(({ x, y, vy, size, glint, front: near }, index) => {
+        if (near !== front || index % 2 || (index % 6 === 0) !== warm) return
+        if (vy === 0 && index % 8) return // resting snow lies close together, so fewer flakes sparkle
+        const shine = Math.sin(now / (260 + glint * 340) + glint * 40) - 0.6
+        if (shine <= 0) return
+        const reach = shine * (7 + size * 5)
+        const middle = y - 2
+        ctx.moveTo(x, middle - reach)
+        ctx.quadraticCurveTo(x, middle, x + reach, middle)
+        ctx.quadraticCurveTo(x, middle, x, middle + reach)
+        ctx.quadraticCurveTo(x, middle, x - reach, middle)
+        ctx.quadraticCurveTo(x, middle, x, middle - reach)
+      })
+      ctx.fill()
+    }
+  }
+
+  const sparkles = () => jeju && !tangerines
+
+  // Without a time, as with Reduce Motion, the snow doesn't sparkle.
+  function draw(ctx, front, now) {
     if (tangerines) return drawTangerines(ctx, front)
     ctx.fillStyle = front ? '#f1fbefde' : '#c6e6ed90'
     ctx.beginPath()
@@ -133,7 +158,8 @@ export function createGlobeSnow(jeju = false) {
       ctx.arc(flake.x, flake.y - 2, flake.size, 0, Math.PI * 2)
     }
     ctx.fill()
+    if (now !== undefined && sparkles()) drawSparkles(ctx, front, now)
   }
 
-  return { stir, tilt, step, draw }
+  return { stir, tilt, step, draw, sparkles }
 }

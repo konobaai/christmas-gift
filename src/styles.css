@@ -387,6 +387,7 @@ button:focus-visible {
 .welcome-card p { margin: 1rem 0 0; }
 
 .globe-message .shake-hint {
+  white-space: pre-line;
   margin-top: 1.35rem;
   font: 0.7rem/1.4 var(--mono);
 }

@@ -28,5 +28,5 @@ export const text = {
 
   backLink: 'Back to the tree',
 
-  globeSurprise: 'none', // not text: 'jeju' puts a stone grandfather in the globe, and sometimes it rains tangerines
+  globeSurprise: 'none', // not text: 'jeju' adds a stone grandfather, thicker sparkling snow, and sometimes tangerines
 }
