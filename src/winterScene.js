@@ -1,13 +1,14 @@
+import { drawDelivery, groundY } from './santa.js'
 import { drawTree, drawTreeLights } from './tree.js'
 
-export function winterScene(ctx, width, height, dpr) {
+export function winterScene(ctx, width, height, dpr, delivery, onLand) {
   const backdrop = document.createElement('canvas')
   backdrop.width = ctx.canvas.width
   backdrop.height = ctx.canvas.height
   const bg = backdrop.getContext('2d')
   bg.scale(dpr, dpr)
   const x = width * 0.5
-  const ground = height * 0.88
+  const ground = height * groundY
   const treeHeight = Math.min(width * 0.83, height * 0.73)
   const glow = bg.createRadialGradient(x, ground - treeHeight * 0.36, 0, x, ground - treeHeight * 0.36, treeHeight * 0.8)
   glow.addColorStop(0, '#22483c80')
@@ -28,9 +29,33 @@ export function winterScene(ctx, width, height, dpr) {
 
   drawTree(bg, x, ground, treeHeight)
 
+  const flakes = Array.from({ length: 85 }, () => ({
+    x: Math.random(),
+    y: Math.random(),
+    size: 0.45 + Math.random() * 1.3,
+  }))
+
   return (now, reduced) => {
     ctx.clearRect(0, 0, width, height)
     ctx.drawImage(backdrop, 0, 0, width, height)
-    drawTreeLights(ctx, x, ground, treeHeight, reduced ? 0 : now / 1000)
+    const elapsed = now - delivery.start
+    drawTreeLights(ctx, x, ground, treeHeight, reduced ? 0 : elapsed / 1000)
+
+    if (!reduced) {
+      for (const flake of flakes) {
+        const y = ((flake.y * height + elapsed * flake.size * 0.019) % height)
+        const drift = Math.sin(elapsed / 2200 + flake.y * 14) * 12
+        ctx.fillStyle = flake.size > 1.2 ? '#d3e8ff91' : '#adc9e461'
+        ctx.beginPath()
+        ctx.arc(flake.x * width + drift, y, flake.size, 0, Math.PI * 2)
+        ctx.fill()
+      }
+    }
+
+    if (delivery.finished) return
+    if (reduced || drawDelivery(ctx, width, height, elapsed)) {
+      delivery.finished = true
+      onLand()
+    }
   }
 }

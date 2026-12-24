@@ -1,12 +1,15 @@
 import { useEffect, useRef } from 'react'
 
-export function useCanvas(setup) {
+export function useCanvas(setup, onUnavailable) {
   const ref = useRef(null)
 
   useEffect(() => {
     const canvas = ref.current
     const context = canvas.getContext('2d')
-    if (!context) return
+    if (!context) {
+      onUnavailable?.()
+      return
+    }
 
     const motion = window.matchMedia('(prefers-reduced-motion: reduce)')
     let paint
@@ -51,7 +54,7 @@ export function useCanvas(setup) {
       motion.removeEventListener('change', refresh)
       document.removeEventListener('visibilitychange', refresh)
     }
-  }, [setup])
+  }, [setup, onUnavailable])
 
   return ref
 }

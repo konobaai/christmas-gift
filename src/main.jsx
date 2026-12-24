@@ -1,11 +1,21 @@
-import React from 'react'
+import React, { useCallback, useEffect, useState } from 'react'
 import { createRoot } from 'react-dom/client'
-import { useCanvas } from './useCanvas.js'
-import { winterScene } from './winterScene.js'
+import { ChristmasScene } from './ChristmasScene.jsx'
 import './styles.css'
 
 function App() {
-  const canvas = useCanvas(winterScene)
+  const [opened, setOpened] = useState(() => location.hash === '#globe')
+  const [delivered, setDelivered] = useState(opened)
+  const land = useCallback(() => setDelivered(true), [])
+
+  useEffect(() => {
+    function navigate() {
+      setOpened(location.hash === '#globe')
+      if (location.hash === '#globe') land()
+    }
+    window.addEventListener('hashchange', navigate)
+    return () => window.removeEventListener('hashchange', navigate)
+  }, [land])
 
   return (
     <div className="page">
@@ -13,15 +23,15 @@ function App() {
         <span className="brand"><span aria-hidden="true">✦</span> A Christmas Gift</span>
         <time dateTime="12-25">December 25</time>
       </header>
-      <main className="delivery">
-        <div className="greeting">
-          <h1>Merry<br />Christmas<span>.</span></h1>
-          <p>Wishing you a little wonder this Christmas.</p>
-        </div>
-        <div className="winter-art">
-          <canvas ref={canvas} aria-hidden="true" />
-        </div>
-      </main>
+      {opened ? (
+        <main className="gift-note">
+          <h1>For you<span>.</span></h1>
+          <p>May the season bring you warm wishes and a little magic.</p>
+          <a href="#christmas">Back to the tree</a>
+        </main>
+      ) : (
+        <ChristmasScene delivered={delivered} onLand={land} onOpen={() => { location.hash = 'globe' }} />
+      )}
     </div>
   )
 }
