@@ -9,7 +9,7 @@ export function ChristmasScene({ delivered, onLand, onOpen, giftRef }) {
     (context, width, height, dpr) => winterScene(context, width, height, dpr, delivery.current, onLand),
     [onLand],
   )
-  const canvas = useCanvas(setup, onLand)
+  const [canvas] = useCanvas(setup, onLand)
 
   return (
     <main className="delivery">

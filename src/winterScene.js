@@ -28,10 +28,10 @@ export function winterScene(ctx, width, height, dpr, delivery, onLand) {
     const elapsed = now - delivery.start
     drawTreeLights(ctx, x, ground, treeHeight, reduced ? 0 : elapsed / 1000)
 
-    if (delivery.finished) return
-    if (reduced || drawDelivery(ctx, width, height, elapsed)) {
+    if (!delivery.finished && (reduced || drawDelivery(ctx, width, height, elapsed))) {
       delivery.finished = true
       onLand()
     }
+    return !reduced
   }
 }

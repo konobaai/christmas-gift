@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react'
 
 export function useCanvas(setup, onUnavailable) {
   const ref = useRef(null)
+  const redraw = useRef(null)
 
   useEffect(() => {
     const canvas = ref.current
@@ -28,7 +29,7 @@ export function useCanvas(setup, onUnavailable) {
       cancelAnimationFrame(raf)
       if (!paint || document.hidden) return
       const animating = paint(performance.now(), motion.matches) !== false
-      if (animating && !motion.matches) raf = requestAnimationFrame(frame)
+      if (animating) raf = requestAnimationFrame(frame)
     }
 
     function resize() {
@@ -42,6 +43,7 @@ export function useCanvas(setup, onUnavailable) {
       refresh()
     }
 
+    redraw.current = refresh
     const observer = new ResizeObserver(resize)
     observer.observe(canvas)
     motion.addEventListener('change', refresh)
@@ -49,6 +51,7 @@ export function useCanvas(setup, onUnavailable) {
     resize()
 
     return () => {
+      redraw.current = null
       observer.disconnect()
       cancelAnimationFrame(raf)
       motion.removeEventListener('change', refresh)
@@ -56,5 +59,5 @@ export function useCanvas(setup, onUnavailable) {
     }
   }, [setup, onUnavailable])
 
-  return ref
+  return [ref, redraw]
 }

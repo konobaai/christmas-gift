@@ -7,7 +7,7 @@ import { useCanvas } from './useCanvas.js'
 import './styles.css'
 
 function App() {
-  const snow = useCanvas(snowfall)
+  const [snow] = useCanvas(snowfall)
   const [opened, setOpened] = useState(() => location.hash === '#globe')
   const [delivered, setDelivered] = useState(opened)
   const [reveal, setReveal] = useState(null)

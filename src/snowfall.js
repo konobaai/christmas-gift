@@ -34,5 +34,6 @@ export function snowfall(ctx, width, height) {
       ctx.arc(x, y, flake.radius, 0, Math.PI * 2)
       ctx.fill()
     }
+    return !reduced
   }
 }

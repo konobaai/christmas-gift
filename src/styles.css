@@ -267,3 +267,47 @@ button:focus-visible {
   .scene-layer[inert] { animation: leaving 120ms ease-out both; }
   .scene-layer[inert] .gift-box { animation: none; }
 }
+
+.shake-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin-top: 1.35rem;
+}
+
+.shake-controls button {
+  min-height: 44px;
+  padding: 0.75rem 0.95rem;
+  border: 1px solid #efc67779;
+  border-radius: 2rem;
+  background: #111e298c;
+  color: var(--gold);
+  font: 0.72rem/1.2 var(--mono);
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.shake-controls button:first-child {
+  background: var(--gold);
+  color: #1b202a;
+}
+
+.shake-controls button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.globe-message .motion-status {
+  min-height: 2.6em;
+  margin-top: 0.55rem;
+  color: var(--muted);
+  font: 0.7rem/1.4 var(--mono);
+}
+
+@media (max-width: 720px) {
+  .shake-controls {
+    justify-content: center;
+    margin-top: 1.05rem;
+  }
+}
