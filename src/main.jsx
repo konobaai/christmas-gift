@@ -2,9 +2,12 @@ import React, { useCallback, useEffect, useRef, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import { ChristmasScene } from './ChristmasScene.jsx'
 import { SnowGlobeScene } from './SnowGlobeScene.jsx'
+import { snowfall } from './snowfall.js'
+import { useCanvas } from './useCanvas.js'
 import './styles.css'
 
 function App() {
+  const snow = useCanvas(snowfall)
   const [opened, setOpened] = useState(() => location.hash === '#globe')
   const [delivered, setDelivered] = useState(opened)
   const [reveal, setReveal] = useState(null)
@@ -51,28 +54,31 @@ function App() {
   }
 
   return (
-    <div className="page">
-      <header className="masthead">
-        <span className="brand"><span aria-hidden="true">✦</span> A Christmas Gift</span>
-        <time dateTime="12-25">December 25</time>
-      </header>
-      <div className="scene-stack" ref={stage}>
-        {(!opened || reveal) && (
-          <div className="scene-layer" inert={opened}>
-            <ChristmasScene delivered={delivered} onLand={land} onOpen={openGift} giftRef={gift} />
-          </div>
-        )}
-        {opened && (
-          <div
-            className={reveal ? 'scene-layer globe-reveal' : 'scene-layer'}
-            style={reveal ?? undefined}
-            onAnimationEnd={finishReveal}
-          >
-            <SnowGlobeScene headingRef={globeHeading} />
-          </div>
-        )}
+    <>
+      <canvas className="page-snow" ref={snow} aria-hidden="true" />
+      <div className="page">
+        <header className="masthead">
+          <span className="brand"><span aria-hidden="true">✦</span> A Christmas Gift</span>
+          <time dateTime="12-25">December 25</time>
+        </header>
+        <div className="scene-stack" ref={stage}>
+          {(!opened || reveal) && (
+            <div className="scene-layer" inert={opened}>
+              <ChristmasScene delivered={delivered} onLand={land} onOpen={openGift} giftRef={gift} />
+            </div>
+          )}
+          {opened && (
+            <div
+              className={reveal ? 'scene-layer globe-reveal' : 'scene-layer'}
+              style={reveal ?? undefined}
+              onAnimationEnd={finishReveal}
+            >
+              <SnowGlobeScene headingRef={globeHeading} />
+            </div>
+          )}
+        </div>
       </div>
-    </div>
+    </>
   )
 }
 
