@@ -6,7 +6,7 @@ export function countdown(now) {
   const left = Date.UTC(year, 11, 25) - japan - now
   if (left <= 0) return 'Merry Christmas!'
 
-  const minutes = Math.ceil(left / 60_000)
-  const hours = Math.floor(minutes / 60)
-  return `D-${Math.ceil(left / (24 * hour))} · ${hours ? `${hours}h ` : ''}${minutes % 60}m left`
+  const seconds = Math.ceil(left / 1000)
+  const pad = value => String(value % 60).padStart(2, '0')
+  return `${Math.floor(seconds / 3600)}:${pad(Math.floor(seconds / 60))}:${pad(seconds)}`
 }
