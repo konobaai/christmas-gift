@@ -1,8 +1,9 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react'
 import { createRoot } from 'react-dom/client'
-import { isGlobe, sceneHash } from './cardLink.js'
+import { isGlobe, readCard, sceneHash } from './cardLink.js'
 import { ChristmasScene } from './ChristmasScene.jsx'
 import { countdown } from './countdown.js'
+import { GoldEnd } from './GoldEnd.jsx'
 import { SnowGlobeScene } from './SnowGlobeScene.jsx'
 import { snowfall } from './snowfall.js'
 import { useCanvas } from './useCanvas.js'
@@ -10,16 +11,16 @@ import { useDeviceMotion } from './useDeviceMotion.js'
 import '@fontsource/song-myung/400.css'
 import './styles.css'
 
-function Countdown() {
-  const [text, setText] = useState(() => countdown(Date.now()))
+function Countdown({ onChristmas }) {
+  const [left, setLeft] = useState(() => countdown(Date.now()))
   useEffect(() => {
-    const timer = setInterval(() => setText(countdown(Date.now())), 250)
+    const timer = setInterval(() => setLeft(countdown(Date.now())), 250)
     return () => clearInterval(timer)
   }, [])
-  return <span className="countdown" role="timer"><span aria-hidden="true">🎄</span> {text}</span>
+  return <span className="countdown" role="timer"><span aria-hidden="true">🎄</span> {left ?? onChristmas}</span>
 }
 
-function Welcome({ motion, onDone }) {
+function Welcome({ text, motion, onDone }) {
   async function allow() {
     await motion.enable()
     onDone()
@@ -28,11 +29,11 @@ function Welcome({ motion, onDone }) {
   return (
     <main className="welcome">
       <div className="welcome-card">
-        <h1>Shake to make it snow<span>.</span></h1>
-        <p>There’s a snow globe inside. Let your phone feel you shake it.</p>
+        <h1><GoldEnd>{text.shakePopupTitle}</GoldEnd></h1>
+        <p>{text.shakePopupMessage}</p>
         <div className="shake-controls">
-          <button type="button" disabled={!motion.canEnable} onClick={allow}>Enable shake</button>
-          <button type="button" onClick={onDone}>Not now</button>
+          <button type="button" disabled={!motion.canEnable} onClick={allow}>{text.shakePopupYes}</button>
+          <button type="button" onClick={onDone}>{text.shakePopupNo}</button>
         </div>
       </div>
     </main>
@@ -46,6 +47,7 @@ function App() {
   const [welcomes] = useState(motion.needsPermission)
   const [asking, setAsking] = useState(welcomes)
   const [hash, setHash] = useState(location.hash)
+  const text = readCard(hash)
   const opened = isGlobe(hash)
   const [intro, setIntro] = useState(() => !opened && !matchMedia('(prefers-reduced-motion: reduce)').matches)
   const [delivered, setDelivered] = useState(opened)
@@ -80,6 +82,8 @@ function App() {
     }
   }, [asking, opened, reveal])
 
+  useEffect(() => { document.title = text.browserTab }, [text.browserTab])
+
   function openGift(event) {
     if (isGlobe(location.hash)) return
     const button = event.currentTarget.getBoundingClientRect()
@@ -97,23 +101,24 @@ function App() {
   }
 
   const sky = <canvas className={intro && !welcomes ? 'page-snow opening-snow' : 'page-snow'} ref={snow} aria-hidden="true" />
-  if (asking) return <>{sky}<Welcome motion={motion} onDone={() => setAsking(false)} /></>
+  if (asking) return <>{sky}<Welcome text={text} motion={motion} onDone={() => setAsking(false)} /></>
 
   return (
     <>
       {sky}
       <div className={intro ? 'page opening-intro' : 'page'}>
         <header className="masthead">
-          <span className="brand"><span aria-hidden="true">✦</span> A Christmas Gift</span>
+          <span className="brand"><span aria-hidden="true">✦</span> {text.headerName}</span>
           <div className="date">
-            <time dateTime="12-25">December 25</time>
-            <Countdown />
+            <time dateTime="12-25">{text.headerDate}</time>
+            <Countdown onChristmas={text.timerOnChristmas} />
           </div>
         </header>
         <div className="scene-stack" ref={stage}>
           {(!opened || reveal) && (
             <div className="scene-layer" inert={opened}>
               <ChristmasScene
+                text={text}
                 intro={intro}
                 onIntroEnd={finishIntro}
                 delivered={delivered}
@@ -129,7 +134,7 @@ function App() {
               style={reveal ?? undefined}
               onAnimationEnd={finishReveal}
             >
-              <SnowGlobeScene hash={hash} headingRef={globeHeading} motion={motion} onShakeRef={shakeGlobe} />
+              <SnowGlobeScene text={text} hash={hash} headingRef={globeHeading} motion={motion} onShakeRef={shakeGlobe} />
             </div>
           )}
         </div>

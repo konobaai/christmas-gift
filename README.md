@@ -6,21 +6,26 @@ Tap **Open me** to open the gift. Use **Tap to shake** to stir snow inside the g
 
 ## Personalize the card
 
-The public greeting is in [src/christmas.config.js](src/christmas.config.js). Anyone who visits the site can read it.
+All the text people read is in [src/christmas.config.js](src/christmas.config.js). Anyone who visits the site can read it.
 
-To send a personal greeting without publishing it, create `greeting.local.json` in the project folder. Git ignores this file.
+To send a private version without publishing it, create `greeting.local.json` in the project folder. Git ignores this file. It can change any field from `src/christmas.config.js`, and fields you leave out keep the public text.
 
 ```json
 {
+  "titleLine1": "Happy",
+  "titleLine2": "Holidays!",
+  "greetingTitle": "Dear {recipient}.",
   "recipient": "Sam",
   "message": "Merry Christmas! I hope it snows.",
   "signature": "Love, Alex"
 }
 ```
 
-Korean works in all three fields. Korean names and signatures use Song Myung, a Korean serif served with the card.
+`{recipient}` is replaced with the recipient's name. Fields ending in `ReadAloud` are only spoken by screen readers.
 
-Run `npm run link` and send the link it prints. Edit the file and run it again to make a link for someone else. The greeting is stored in the link itself, after the `#`, so it is not in the repository or the published site. It is encoded but not encrypted: anyone who has the link can read it.
+Korean works in every field. Korean headings and signatures use Song Myung, a Korean serif served with the card.
+
+Run `npm run link` and send the link it prints. Edit the file and run it again to make a link for someone else. Your text is stored in the link itself, after the `#`, so it is not in the repository or the published site. It is encoded but not encrypted: anyone who has the link can read it.
 
 ## Run locally
 

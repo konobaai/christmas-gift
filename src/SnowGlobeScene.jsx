@@ -1,22 +1,22 @@
 import React, { useCallback, useEffect, useState } from 'react'
-import { readCard, sceneHash } from './cardLink.js'
+import { sceneHash } from './cardLink.js'
+import { GoldEnd } from './GoldEnd.jsx'
 import { globeScene } from './globeScene.js'
 import { createGlobeSnow } from './globeSnow.js'
 import { useCanvas } from './useCanvas.js'
 
-const motionCopy = {
-  idle: 'On a phone, tap Enable shake first, then shake gently.',
-  requesting: 'Waiting for motion permission…',
-  checking: 'Checking for motion readings…',
-  ready: 'Shake your phone to stir the snow.',
-  denied: 'Motion access was declined. You can still tap to shake.',
-  missing: 'No motion readings. Try Safari or tap to shake.',
-  reduced: 'Tap for a gentle flurry.',
-  unsupported: 'Tap to stir the snow.',
+const statusText = {
+  idle: 'shakeOff',
+  requesting: 'shakeAsking',
+  checking: 'shakeChecking',
+  ready: 'shakeReady',
+  denied: 'shakeDeclined',
+  missing: 'shakeNotFound',
+  reduced: 'shakeReducedMotion',
+  unsupported: 'shakeUnsupported',
 }
 
-export function SnowGlobeScene({ hash, headingRef, motion, onShakeRef }) {
-  const greeting = readCard(hash)
+export function SnowGlobeScene({ text, hash, headingRef, motion, onShakeRef }) {
   const [snow] = useState(createGlobeSnow)
   const setup = useCallback((ctx, width, height) => globeScene(ctx, width, height, snow), [snow])
   const [canvas, redraw] = useCanvas(setup)
@@ -36,15 +36,15 @@ export function SnowGlobeScene({ hash, headingRef, motion, onShakeRef }) {
         <canvas ref={canvas} aria-hidden="true" />
       </div>
       <div className="globe-message">
-        <h1 ref={headingRef} tabIndex={-1}>For {greeting.recipient}<span>.</span></h1>
-        <p>{greeting.message}</p>
-        <p className="signature">{greeting.signature}</p>
-        <div className="shake-controls" aria-label="Snow globe controls" role="group">
-          <button type="button" onClick={() => stir(1)}>Tap to shake</button>
-          {motion.canEnable && <button type="button" onClick={motion.enable}>Enable shake</button>}
+        <h1 ref={headingRef} tabIndex={-1}><GoldEnd>{text.greetingTitle.replaceAll('{recipient}', () => text.recipient)}</GoldEnd></h1>
+        <p>{text.message}</p>
+        <p className="signature">{text.signature}</p>
+        <div className="shake-controls" aria-label={text.shakeButtonsReadAloud} role="group">
+          <button type="button" onClick={() => stir(1)}>{text.shakeButton}</button>
+          {motion.canEnable && <button type="button" onClick={motion.enable}>{text.enableShakeButton}</button>}
         </div>
-        <p role="status" className="motion-status">{motionCopy[motion.status]}</p>
-        <a className="return-link" href={sceneHash('christmas', hash)}><span aria-hidden="true">←</span> Back to the tree</a>
+        <p role="status" className="motion-status">{text[statusText[motion.status]]}</p>
+        <a className="return-link" href={sceneHash('christmas', hash)}><span aria-hidden="true">←</span> {text.backLink}</a>
       </div>
     </main>
   )

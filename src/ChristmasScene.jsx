@@ -1,9 +1,10 @@
 import React, { useCallback, useLayoutEffect, useRef } from 'react'
+import { GoldEnd } from './GoldEnd.jsx'
 import { giftX, groundY } from './santa.js'
 import { useCanvas } from './useCanvas.js'
 import { winterScene } from './winterScene.js'
 
-export function ChristmasScene({ intro, onIntroEnd, delivered, onLand, onOpen, giftRef }) {
+export function ChristmasScene({ text, intro, onIntroEnd, delivered, onLand, onOpen, giftRef }) {
   const title = useRef(null)
   const delivery = useRef({ start: intro ? null : performance.now(), finished: delivered })
 
@@ -50,12 +51,12 @@ export function ChristmasScene({ intro, onIntroEnd, delivered, onLand, onOpen, g
     <main className="delivery">
       <div className="greeting">
         <h1 className="delivery-title" ref={title} onAnimationEnd={finishTitle}>
-          <span className="delivery-title-line">Merry</span>{' '}
-          <span className="delivery-title-line">Christmas<span>.</span></span>
+          <span className="delivery-title-line"><GoldEnd>{text.titleLine1}</GoldEnd></span>{' '}
+          <span className="delivery-title-line"><GoldEnd>{text.titleLine2}</GoldEnd></span>
         </h1>
-        <p>Wishing you a little wonder this Christmas.</p>
+        <p>{text.subtitle}</p>
         <p className="delivery-status" role="status">
-          {delivered ? 'A little something for you. Tap the present to open.' : 'Your gift is on its way…'}
+          {delivered ? text.giftReady : text.giftComing}
         </p>
       </div>
       <div className="winter-art">
@@ -65,12 +66,12 @@ export function ChristmasScene({ intro, onIntroEnd, delivered, onLand, onOpen, g
             ref={giftRef}
             type="button"
             className="gift"
-            aria-label="Open your Christmas present"
+            aria-label={text.giftReadAloud}
             style={{ '--gift-x': `${giftX * 100}%`, '--ground-y': `${groundY * 100}%` }}
             onClick={onOpen}
           >
             <span className="gift-box" aria-hidden="true" />
-            <span className="gift-label" aria-hidden="true">Open me</span>
+            <span className="gift-label" aria-hidden="true">{text.giftLabel}</span>
           </button>
         )}
       </div>
