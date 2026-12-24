@@ -7,7 +7,7 @@ import { GoldEnd } from './GoldEnd.jsx'
 import { SnowGlobeScene } from './SnowGlobeScene.jsx'
 import { snowfall } from './snowfall.js'
 import { useCanvas } from './useCanvas.js'
-import { useDeviceMotion } from './useDeviceMotion.js'
+import { motionAllowed, useDeviceMotion } from './useDeviceMotion.js'
 import '@fontsource/gowun-batang/700.css'
 import './styles.css'
 
@@ -21,6 +21,8 @@ await Promise.race([
   document.fonts.load("1em 'Gowun Batang'", headings).catch(() => {}),
   new Promise(resolve => setTimeout(resolve, 5000)),
 ])
+
+const allowed = first.shakePopup === 'when needed' && await motionAllowed()
 
 function Countdown({ onChristmas, hoursAheadOfUtc }) {
   const [left, setLeft] = useState(() => countdown(Date.now(), hoursAheadOfUtc))
@@ -57,6 +59,7 @@ function App() {
   const motion = useDeviceMotion(
     useCallback(strength => globe.current?.stir(strength), []),
     useCallback(side => globe.current?.tilt(side), []),
+    allowed,
   )
   const [welcomes] = useState(motion.needsPermission)
   const [asking, setAsking] = useState(welcomes)

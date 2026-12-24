@@ -45,9 +45,19 @@ export function sideways({ beta, gamma }, screenAngle = 0) {
   return Math.cos(front) * Math.sin(side) * Math.cos(turn) + Math.sin(front) * Math.sin(turn)
 }
 
-export function useDeviceMotion(onShake, onTilt) {
+// iPhones can't answer this, so they count as not allowed yet.
+export async function motionAllowed() {
+  try {
+    const sensors = await Promise.all(['accelerometer', 'gyroscope'].map(name => navigator.permissions.query({ name })))
+    return sensors.every(({ state }) => state === 'granted')
+  } catch {
+    return false
+  }
+}
+
+export function useDeviceMotion(onShake, onTilt, allowed) {
   const supported = window.isSecureContext && typeof window.DeviceMotionEvent !== 'undefined'
-  const needsPermission = supported && typeof window.DeviceMotionEvent.requestPermission === 'function'
+  const needsPermission = supported && !allowed && typeof window.DeviceMotionEvent.requestPermission === 'function'
   const touch = window.matchMedia('(pointer: coarse)').matches
   const [listening, setListening] = useState(supported && !needsPermission && touch)
   const [reduced, setReduced] = useState(() => window.matchMedia('(prefers-reduced-motion: reduce)').matches)

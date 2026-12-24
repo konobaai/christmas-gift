@@ -1,6 +1,7 @@
 export const text = {
   browserTab: 'A Christmas Gift',
 
+  shakePopup: 'always', // not text: 'when needed' skips the popup on phones that already allow motion, like most Android phones
   shakePopupTitle: 'Shake to make it snow.',
   shakePopupMessage: 'There’s a snow globe inside. Let your phone feel you shake it.',
   shakePopupYes: 'Enable shake',

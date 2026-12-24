@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { createGlobeSnow, glass } from '../src/globeSnow.js'
-import { createShakeDetector, sideways } from '../src/useDeviceMotion.js'
+import { createShakeDetector, motionAllowed, sideways } from '../src/useDeviceMotion.js'
 
 function readFlakes(snow) {
   const positions = []
@@ -110,6 +110,17 @@ test('tangerines fall only in the Jeju globe, and never in the first two shakes'
   assert.equal(kinds(true, 0.1), 'snow snow tangerines tangerines')
   assert.equal(kinds(true, 0.9), 'snow snow snow snow')
   assert.equal(kinds(false, 0.1), 'snow snow snow snow')
+})
+
+test('the popup can be skipped only when the phone says every motion sensor is allowed', async () => {
+  const ask = async query => {
+    Object.defineProperty(navigator, 'permissions', { value: query && { query }, configurable: true })
+    return motionAllowed()
+  }
+  assert.equal(await ask(async () => ({ state: 'granted' })), true)
+  assert.equal(await ask(async ({ name }) => ({ state: name === 'gyroscope' ? 'prompt' : 'granted' })), false)
+  assert.equal(await ask(async () => { throw new TypeError('unknown name') }), false)
+  assert.equal(await ask(undefined), false)
 })
 
 test('leaning is read the same way however the phone is held', () => {

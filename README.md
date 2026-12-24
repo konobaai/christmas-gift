@@ -39,6 +39,7 @@ Any field in [src/christmas.config.js](src/christmas.config.js) can go in this f
 
 - `{recipient}` in `greetingTitle` becomes the recipient's name.
 - `\n` in `shakeHint` starts a new line.
+- `"shakePopup": "when needed"` skips the first popup on phones that already allow motion, like most Android phones. iPhones always need it.
 - `timerHoursAheadOfUtc` sets whose midnight the timer counts to: `"9"` for Japan, `"7"` for Vietnam.
 - Fields ending in `ReadAloud` are only spoken by screen readers.
 - `"globeSurprise": "jeju"` puts a dolhareubang, the stone statue of Jeju Island, next to the tree and makes the snow thicker and sparkly. From the third shake on, it sometimes rains tangerines.
