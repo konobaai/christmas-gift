@@ -355,6 +355,28 @@ button:focus-visible {
   cursor: default;
 }
 
+.welcome {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  min-height: 100svh;
+  padding: 1.25rem;
+}
+
+.welcome-card {
+  max-width: 22rem;
+  padding: 2rem 1.5rem;
+  border: 1px solid #efc6775c;
+  border-radius: 1.5rem;
+  background: #0c1726e6;
+  text-align: center;
+}
+
+.welcome-card h1 { font-size: 2.6rem; line-height: 1; letter-spacing: -0.06em; }
+.welcome-card p { margin: 1rem 0 0; }
+.welcome-card .shake-controls { justify-content: center; }
+
 .globe-message .motion-status {
   min-height: 2.6em;
   margin-top: 0.55rem;

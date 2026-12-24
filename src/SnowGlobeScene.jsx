@@ -1,9 +1,8 @@
-import React, { useCallback, useState } from 'react'
+import React, { useCallback, useEffect, useState } from 'react'
 import { readCard, sceneHash } from './cardLink.js'
 import { globeScene } from './globeScene.js'
 import { createGlobeSnow } from './globeSnow.js'
 import { useCanvas } from './useCanvas.js'
-import { useDeviceMotion } from './useDeviceMotion.js'
 
 const motionCopy = {
   idle: 'On a phone, tap Enable shake first, then shake gently.',
@@ -16,7 +15,7 @@ const motionCopy = {
   unsupported: 'Tap to stir the snow.',
 }
 
-export function SnowGlobeScene({ hash, headingRef }) {
+export function SnowGlobeScene({ hash, headingRef, motion, onShakeRef }) {
   const greeting = readCard(hash)
   const [snow] = useState(createGlobeSnow)
   const setup = useCallback((ctx, width, height) => globeScene(ctx, width, height, snow), [snow])
@@ -25,7 +24,11 @@ export function SnowGlobeScene({ hash, headingRef }) {
     snow.stir(strength, window.matchMedia('(prefers-reduced-motion: reduce)').matches)
     redraw.current?.()
   }, [snow, redraw])
-  const motion = useDeviceMotion(stir)
+
+  useEffect(() => {
+    onShakeRef.current = stir
+    return () => { onShakeRef.current = null }
+  }, [onShakeRef, stir])
 
   return (
     <main className="globe">
@@ -38,9 +41,7 @@ export function SnowGlobeScene({ hash, headingRef }) {
         <p className="signature">{greeting.signature}</p>
         <div className="shake-controls" aria-label="Snow globe controls" role="group">
           <button type="button" onClick={() => stir(1)}>Tap to shake</button>
-          {motion.status !== 'unsupported' && motion.status !== 'reduced' && (
-            <button type="button" disabled={!motion.canEnable} onClick={motion.enable}>Enable shake</button>
-          )}
+          {motion.canEnable && <button type="button" onClick={motion.enable}>Enable shake</button>}
         </div>
         <p role="status" className="motion-status">{motionCopy[motion.status]}</p>
         <a className="return-link" href={sceneHash('christmas', hash)}><span aria-hidden="true">←</span> Back to the tree</a>

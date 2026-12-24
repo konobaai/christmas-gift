@@ -39,10 +39,12 @@ export function createShakeDetector() {
 }
 
 export function useDeviceMotion(onShake) {
-  const [status, setStatus] = useState('idle')
-  const [listening, setListening] = useState(false)
-  const [reduced, setReduced] = useState(() => window.matchMedia('(prefers-reduced-motion: reduce)').matches)
   const supported = window.isSecureContext && typeof window.DeviceMotionEvent !== 'undefined'
+  const needsPermission = supported && typeof window.DeviceMotionEvent.requestPermission === 'function'
+  const touch = window.matchMedia('(pointer: coarse)').matches
+  const [listening, setListening] = useState(supported && !needsPermission && touch)
+  const [status, setStatus] = useState(listening ? 'checking' : 'idle')
+  const [reduced, setReduced] = useState(() => window.matchMedia('(prefers-reduced-motion: reduce)').matches)
 
   useEffect(() => {
     const query = window.matchMedia('(prefers-reduced-motion: reduce)')
@@ -98,6 +100,7 @@ export function useDeviceMotion(onShake) {
 
   return {
     enable,
+    needsPermission: needsPermission && touch && !reduced,
     status: reduced ? 'reduced' : supported ? status : 'unsupported',
     canEnable: supported && !reduced && !listening && status !== 'requesting',
   }

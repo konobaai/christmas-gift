@@ -2,7 +2,7 @@
 
 An iPhone-first Christmas card you can share as a web link. The greeting opens in the center and glides into place as a twinkling ASCII tree fades in. Santa then flies over the tree and leaves a present. Opening it reveals a personal greeting and a snow globe. One continuous snowfall fills the sky behind both scenes. A timer counts down to Christmas in Japan time (JST), then says "Merry Christmas!" until the new year.
 
-Tap **Open me** to open the gift. Use **Tap to shake** to stir snow inside the globe. On a supported phone, **Enable shake** lets you stir it by gently shaking the phone. The browser requests motion access only when you press that button. Motion access needs HTTPS on a phone. [Device motion permissions](https://developer.mozilla.org/en-US/docs/Web/API/DeviceMotionEvent/requestPermission_static)
+Tap **Open me** to open the gift. Use **Tap to shake** to stir snow inside the globe. On a supported phone, you can also stir it by gently shaking the phone. iPhones need permission for this, and Safari only asks after a tap, so the card opens with an **Enable shake** prompt there. Choosing **Not now** leaves the same button beside the globe. Motion access needs HTTPS on a phone. [Device motion permissions](https://developer.mozilla.org/en-US/docs/Web/API/DeviceMotionEvent/requestPermission_static)
 
 ## Personalize the card
 
