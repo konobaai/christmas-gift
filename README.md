@@ -1,62 +1,106 @@
 # A Christmas Gift
 
-An iPhone-first Christmas card you can share as a web link. The greeting opens in the center and glides into place as a twinkling ASCII tree fades in. Santa then flies over the tree and leaves a present. Opening it reveals a personal greeting and a snow globe. One continuous snowfall fills the sky behind both scenes. A timer counts down to Christmas in Japan time (JST), then says "Merry Christmas!" until the new year.
+A Christmas card you send as a link. Santa flies over a twinkling ASCII tree and drops off a present. Inside is a letter and a snow globe that snows when you shake your phone.
 
-Tap **Open me** to open the gift. Gently shake the phone to stir the snow inside the globe. iPhones need permission for this, and Safari only asks after a tap, so the card opens with an **Enable shake** prompt there. Tapping the globe also stirs the snow, for computers and anyone who chooses **Not now**. Motion access needs HTTPS on a phone. [Device motion permissions](https://developer.mozilla.org/en-US/docs/Web/API/DeviceMotionEvent/requestPermission_static)
+**[Open the card](https://konobaai.github.io/christmas-gift/)** (best on a phone)
 
-## Personalize the card
+<p>
+  <img src="docs/tree.jpg" width="260" alt="Merry Christmas above an ASCII Christmas tree, with a present labeled Open me">
+  <img src="docs/globe.jpg" width="260" alt="A snow globe above a short letter that starts with For you">
+</p>
 
-All the text people read is in [src/christmas.config.js](src/christmas.config.js). Anyone who visits the site can read it.
+- Write your own text on every screen, in English or Korean.
+- Send a private version with a short link while the public card stays the same.
+- A timer counts down to Christmas in Japan (JST), then says "Merry Christmas!" until the new year.
 
-To send a private version without publishing it, create `greeting.local.json` in the project folder. Git ignores this file. It can change any field from `src/christmas.config.js`, and fields you leave out keep the public text.
+## Make your own card
+
+You need [Node.js](https://nodejs.org) 22.12 or later and push access to this repository. To use your own copy, see [Host your own copy](#host-your-own-copy).
+
+**1. Install once**
+
+```sh
+npm ci
+```
+
+**2. Write the card**
+
+Create `greeting.local.json` in the project folder. Git ignores this file, so your text stays on your computer.
 
 ```json
 {
-  "titleLine1": "Happy",
-  "titleLine2": "Holidays!",
-  "greetingTitle": "Dear {recipient}.",
   "recipient": "Sam",
   "message": "Merry Christmas! I hope it snows.",
   "signature": "Love, Alex"
 }
 ```
 
-`{recipient}` is replaced with the recipient's name. Fields ending in `ReadAloud` are only spoken by screen readers.
+Any field in [src/christmas.config.js](src/christmas.config.js) can go in this file, from the first popup to the last link. Fields you leave out keep the public text.
 
-Korean works in every field. Korean headings and signatures use Song Myung, a Korean serif served with the card.
+- `{recipient}` in `greetingTitle` becomes the recipient's name.
+- Fields ending in `ReadAloud` are only spoken by screen readers.
 
-Edit the file and make a new link whenever the text changes. There are two kinds, and anyone who has a link can read its card.
-
-- `npm run short-link snowy-day` prints a link that ends in `#snowy-day`. It encrypts your text into a file in `public/cards`, commits and pushes it to `main`, and waits until it is live. The encrypted file is public and anyone who guesses the word can read the card, so pick a word that is hard to guess and keep it out of the repository. Use the same word again to update the card behind the same link.
-- `npm run link` prints a link that holds the text itself, encoded but not encrypted. Nothing is published, but the link is long and can be cut off when copied. A cut link shows the public card.
-
-## Run locally
-
-Use Node.js 22.12 or later.
+**3. Get a link**
 
 ```sh
-npm ci
-npm run dev
+npm run short-link snowy-day
 ```
 
-Open the URL printed by Vite. Add `#globe` to visit the second scene directly.
+This publishes an encrypted copy of the card and prints a link ending in `#snowy-day`. It commits the encrypted file, pushes `main`, and waits about a minute until the card is live.
 
-## Test and build
+Choose your own word, with at least 4 lowercase letters, numbers or dashes. To change a card, edit the file and run the command again with the same word. The link stays the same. For another person, use a different word.
+
+## How private is it?
+
+| Link | Made with | Where the text is | Who can read it |
+|---|---|---|---|
+| Short, `#snowy-day` | `npm run short-link snowy-day` | Encrypted in this public repository | Anyone who has or guesses the word |
+| Long, `#card=…` | `npm run link` | In the link itself, not encrypted | Anyone who has the link |
+
+- A name or nickname is easy to guess. Pick a less obvious word, and don't put real secrets in a card.
+- Older versions of a short-link card stay in the Git history, still encrypted.
+- Don't write the word in this repository. It is the only key.
+- Long links publish nothing, but some apps cut them off. A cut link shows the public card.
+
+## Shaking the phone
+
+iPhones ask for permission before a page can feel motion, and only after a tap. That is why the card opens with a popup. Choose **Enable shake**, then allow motion access.
+
+If shaking does nothing, tap the globe. That also works on computers and after choosing **Not now**. If access was declined by mistake, try the link in a private tab.
+
+With Reduce Motion turned on, there is no popup and shaking is off. The sky and tree stay still, the present is there right away, and tapping the globe makes a short, gentle flurry.
+
+## Work on the code
 
 ```sh
-npm test
-npm run build
-npm run preview
+npm run dev      # start a local copy
+npm test         # run the tests
+npm run build    # build the site into dist/
+npm run preview  # view the built site
 ```
 
-The tests cover personal links, snow containment and settling, motion thresholds, and gravity-only readings. The production site is generated in `dist/` and can be served by a static HTTPS host. Both scenes use URL hashes, so they work from a repository subpath and support browser Back and refresh.
+Add `#globe` to the local address to go straight to the snow globe. Shaking needs HTTPS on a phone, so test it on the published site.
 
-## Share the card
+The card uses React for the page and Canvas 2D for the drawings, with no server.
 
-Open the [Christmas card](https://konobaai.github.io/christmas-gift/) on GitHub Pages. Pushes to `main` run the tests and publish the production build.
+| To change | Look in |
+|---|---|
+| Public text | [src/christmas.config.js](src/christmas.config.js) |
+| Colors, fonts and layout | [src/styles.css](src/styles.css) |
+| Tree, Santa and falling snow | [src/tree.js](src/tree.js), [src/santa.js](src/santa.js), [src/snowfall.js](src/snowfall.js) |
+| Snow globe | [src/globeScene.js](src/globeScene.js), [src/globeSnow.js](src/globeSnow.js) |
+| Shake sensitivity | [src/useDeviceMotion.js](src/useDeviceMotion.js) |
+| Private links | [src/cardLink.js](src/cardLink.js), [scripts/link.js](scripts/link.js) |
 
-## How it works
+Every push to `main` runs the tests and publishes the site with [GitHub Actions](.github/workflows/pages.yml).
 
-React handles the greeting, gift button, navigation, and permission controls. Canvas 2D draws the tree, sleigh, sky, and globe. iPhone safe areas and touch targets are handled in CSS. With Reduce Motion enabled, the sky and tree stay still, the gift is available immediately, and a tap produces a short, gentle flurry.
+## Host your own copy
 
-The ASCII Christmas overlay was the visual reference. The artwork and renderers here were written for this card. [Reference](https://github.com/x-ify/disposable/tree/main/tools/ascii-christmas-overlay)
+1. Copy this repository to your GitHub account.
+2. In **Settings → Pages**, set the source to **GitHub Actions**.
+3. In [scripts/link.js](scripts/link.js), change `site` to your own address.
+4. Push to `main`.
+
+## Credits
+
+The look of the tree was inspired by the [ASCII Christmas overlay](https://github.com/x-ify/disposable/tree/main/tools/ascii-christmas-overlay). The artwork and code here were written for this card. Korean headings use [Song Myung](https://fonts.google.com/specimen/Song+Myung).
