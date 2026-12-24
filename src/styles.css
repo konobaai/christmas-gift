@@ -284,8 +284,21 @@ button:focus-visible {
 
 .globe-art {
   width: min(100%, 39rem);
+  position: relative;
   aspect-ratio: 420 / 360;
   justify-self: center;
+}
+
+.globe-tap {
+  position: absolute;
+  inset: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 2rem;
+  background: none;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
 }
 
 .globe-message { max-width: 31rem; }
@@ -329,6 +342,7 @@ button:focus-visible {
 .shake-controls {
   display: flex;
   flex-wrap: wrap;
+  justify-content: center;
   gap: 0.65rem;
   margin-top: 1.35rem;
 }
@@ -351,11 +365,6 @@ button:focus-visible {
   color: #1b202a;
 }
 
-.shake-controls button:disabled {
-  opacity: 0.6;
-  cursor: default;
-}
-
 .welcome {
   position: relative;
   z-index: 1;
@@ -376,18 +385,8 @@ button:focus-visible {
 
 .welcome-card h1 { font-size: 2.6rem; line-height: 1; letter-spacing: -0.06em; }
 .welcome-card p { margin: 1rem 0 0; }
-.welcome-card .shake-controls { justify-content: center; }
 
-.globe-message .motion-status {
-  min-height: 2.6em;
-  margin-top: 0.55rem;
-  color: var(--muted);
+.globe-message .shake-hint {
+  margin-top: 1.35rem;
   font: 0.7rem/1.4 var(--mono);
-}
-
-@media (max-width: 720px) {
-  .shake-controls {
-    justify-content: center;
-    margin-top: 1.05rem;
-  }
 }

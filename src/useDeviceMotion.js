@@ -43,7 +43,6 @@ export function useDeviceMotion(onShake) {
   const needsPermission = supported && typeof window.DeviceMotionEvent.requestPermission === 'function'
   const touch = window.matchMedia('(pointer: coarse)').matches
   const [listening, setListening] = useState(supported && !needsPermission && touch)
-  const [status, setStatus] = useState(listening ? 'checking' : 'idle')
   const [reduced, setReduced] = useState(() => window.matchMedia('(prefers-reduced-motion: reduce)').matches)
 
   useEffect(() => {
@@ -56,52 +55,24 @@ export function useDeviceMotion(onShake) {
   useEffect(() => {
     if (!listening || reduced) return
     const detect = createShakeDetector()
-    let hasReadings = false
-    const timeout = window.setTimeout(() => {
-      window.removeEventListener('devicemotion', receive)
-      setListening(false)
-      setStatus('missing')
-    }, 3200)
 
     function receive(event) {
       if (document.hidden) return
       const strength = detect(event, performance.now())
-      if (strength === null) return
-      if (!hasReadings) {
-        hasReadings = true
-        clearTimeout(timeout)
-        setStatus('ready')
-      }
       if (strength) onShake(strength)
     }
 
     window.addEventListener('devicemotion', receive)
-    return () => {
-      window.removeEventListener('devicemotion', receive)
-      clearTimeout(timeout)
-    }
+    return () => window.removeEventListener('devicemotion', receive)
   }, [listening, reduced, onShake])
 
   async function enable() {
-    if (!supported || reduced || listening || status === 'requesting') return
-    setStatus('requesting')
     try {
-      const motion = window.DeviceMotionEvent
-      if (typeof motion.requestPermission === 'function' && await motion.requestPermission() !== 'granted') {
-        setStatus('denied')
-        return
-      }
-      setListening(true)
-      setStatus('checking')
+      if (await window.DeviceMotionEvent.requestPermission() === 'granted') setListening(true)
     } catch {
-      setStatus('denied')
+      // Declined or unavailable: tapping the globe still stirs the snow.
     }
   }
 
-  return {
-    enable,
-    needsPermission: needsPermission && touch && !reduced,
-    status: reduced ? 'reduced' : supported ? status : 'unsupported',
-    canEnable: supported && !reduced && !listening && status !== 'requesting',
-  }
+  return { enable, needsPermission: needsPermission && touch && !reduced }
 }

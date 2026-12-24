@@ -32,7 +32,7 @@ function Welcome({ text, motion, onDone }) {
         <h1><GoldEnd>{text.shakePopupTitle}</GoldEnd></h1>
         <p>{text.shakePopupMessage}</p>
         <div className="shake-controls">
-          <button type="button" disabled={!motion.canEnable} onClick={allow}>{text.shakePopupYes}</button>
+          <button type="button" onClick={allow}>{text.shakePopupYes}</button>
           <button type="button" onClick={onDone}>{text.shakePopupNo}</button>
         </div>
       </div>
@@ -134,7 +134,7 @@ function App() {
               style={reveal ?? undefined}
               onAnimationEnd={finishReveal}
             >
-              <SnowGlobeScene text={text} hash={hash} headingRef={globeHeading} motion={motion} onShakeRef={shakeGlobe} />
+              <SnowGlobeScene text={text} hash={hash} headingRef={globeHeading} onShakeRef={shakeGlobe} />
             </div>
           )}
         </div>

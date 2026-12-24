@@ -23,17 +23,8 @@ export const text = {
   message: 'May this tiny winter world bring you a little joy. I hope your Christmas is warm, peaceful, and full of small surprises.',
   signature: 'With love, your friend',
 
-  shakeButton: 'Tap to shake',
-  enableShakeButton: 'Enable shake',
-  shakeButtonsReadAloud: 'Snow globe controls',
-  shakeOff: 'On a phone, tap Enable shake first, then shake gently.',
-  shakeAsking: 'Waiting for motion permission…',
-  shakeChecking: 'Checking for motion readings…',
-  shakeReady: 'Shake your phone to stir the snow.',
-  shakeDeclined: 'Motion access was declined. You can still tap to shake.',
-  shakeNotFound: 'No motion readings. Try Safari or tap to shake.',
-  shakeReducedMotion: 'Tap for a gentle flurry.',
-  shakeUnsupported: 'Tap to stir the snow.',
+  shakeHint: 'Gently shake your phone to make it snow.',
+  globeReadAloud: 'Stir the snow',
 
   backLink: 'Back to the tree',
 }
